@@ -1,6 +1,7 @@
 import type {AppState} from './models';
 import {eventStatus,FRESH_MS} from './availabilityStore';
 import type {queryMonth} from './monthlyQuery';
+import {isRequestFailure} from './queryFeedback';
 export function calendarStatus(state:AppState,result:ReturnType<typeof queryMonth>,date:string) {
   const rows=result.all.filter(e=>e.date===date),available=rows.filter(e=>eventStatus(e,state)==='AVAILABLE');
   const ships=new Set(available.map(e=>e.uid)).size;
@@ -13,7 +14,7 @@ export function calendarStatus(state:AppState,result:ReturnType<typeof queryMont
   if(state.events.some(e=>e.date===date && ids.has(e.uid))) return {kind:'filtered',label:'조건 불일치',ships:0};
   const failures=result.failures;
   if(state.selectedTiers==='sunsang-fleet') {
-    if(failures.some(f=>f.status!=='BLOCKED' && !['unsupported_source','unverified','permission_denied'].includes(f.code))) return {kind:'failed',label:'조회 실패',ships:0};
+    if(failures.some(isRequestFailure)) return {kind:'failed',label:'조회 실패',ships:0};
     if(failures.length) return {kind:'unknown',label:'정보 미확인',ships:0};
   } else if(failures.length) return {kind:'failed',label:'조회 실패',ships:0};
   if(result.missingBoats.length) return {kind:'unqueried',label:result.checkedCount?'일부 미확인':'조회 전',ships:0};

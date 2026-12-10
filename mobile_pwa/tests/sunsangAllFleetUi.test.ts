@@ -18,9 +18,11 @@ test('whole fleet adds published unassigned boats, shares host reads and applies
   state.selectedUids=['9977'];
   await saveState(state);
   document.body.innerHTML='<div id="app"></div>';localStorage.clear();
+  let restricted=false;
   const request=vi.fn<typeof fetch>(async input=>{
     const url=new URL(String(input)),host=url.searchParams.get('host'),requestMonth=url.searchParams.get('month'),observedAt=new Date().toISOString();
     if(url.pathname==='/v1/month') return Response.json({status:'ALLOWED_READABLE',fresh:true,cached:false,observedAt,events:[]});
+    if(restricted) return Response.json({status:'PERMISSION_DENIED',events:[],message:'시험 접근 제한',stop:false});
     if(host!=='ocpro.sunsang24.com') return Response.json({status:'TIMEOUT',events:[],message:'시험 응답 시간 초과',stop:false});
     const events=[['299','문어',0,'available'],['300','문어,주꾸미',null,'closed'],['307','갑오징어',4,'available']].map(([id,trip,remaining,reservationStatus])=>({id:`sunsang24-schedule-${id}`,uid:`sunsang24:ship:${id}`,date:`${requestMonth}-06`,trip,remaining,reservationStatus,reservationStatusLabel:reservationStatus==='closed'?'예약마감':remaining===0?'만석':'예약가능',verified:true,observedAt}));
     return Response.json({status:'ALLOWED_READABLE',host,month:requestMonth,observedAt,fresh:true,cached:false,shipIds:['299','300','307'],events});
@@ -53,6 +55,7 @@ test('whole fleet adds published unassigned boats, shares host reads and applies
     expect(el('#day-view').textContent).toContain('만석');
     expect(el('#query-result-counts').textContent).toContain('확인 3척');
     expect(el('#query-result-counts').textContent).toContain('미연동');
+    expect(el('#query-status').textContent).toContain('5척에 수집 실패 이력');
     await click('[data-species-choice="문어"]');
     expect(el('#day-view').textContent).toContain('오천 프로낚시');
     await click('#species-include');
@@ -71,6 +74,11 @@ test('whole fleet adds published unassigned boats, shares host reads and applies
     expect(saved.tiers).toEqual(state.tiers);expect(saved.selectedUids).toEqual(state.selectedUids);
     expect(saved.boats.map(b=>b.uid)).toEqual(state.boats.map(b=>b.uid));
     expect(saved.selectedTiers).toBe('sunsang-fleet');
+    restricted=true;await click('#query-submit');
+    expect(el('#query-result-state').textContent).toBe('원본 미확인');
+    expect(el('#query-result-counts').textContent).toContain('조회 실패 0척');
+    expect(el('#query-status').textContent).not.toContain('수집 실패 이력');
+    expect(el('#day-view').textContent).not.toContain('오천 프로낚시');
     await click('[data-tier=tier1]');await click('#query-submit');
     expect(urls().at(-1)?.searchParams.get('uid')).toBe('9977');
     expect(el('#query-result-state').textContent).toBe('완료');

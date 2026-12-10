@@ -1,6 +1,6 @@
 import {retainFocus,retainDisclosureUi,canFocus} from './uiFocus';
 import {LiveStatus} from './liveStatus';
-import {renderQueryFeedback,requestCounts,countIssues,installQueryRecovery,revealSelectedDay,beginQuerySession,queryScopeChanged,queryScopeFingerprint,type QuerySession} from './queryFeedback';
+import {renderQueryFeedback,requestCounts,countIssues,isRequestFailure,installQueryRecovery,revealSelectedDay,beginQuerySession,queryScopeChanged,queryScopeFingerprint,type QuerySession} from './queryFeedback';
 import {renderCatalogCoverage} from './catalogCoverage';
 import {appLayout} from './appLayout';
 import {alphabeticFleet,uniqueFleet,platformCounts,supportsLive,platformQueryStats} from './fleetList';
@@ -238,7 +238,8 @@ function render() {
   const fresh=(shown.monthChecks || []).filter(c=>c.month===shown.month && (c.source==='direct' || c.source==='api') && Date.now()-Date.parse(c.observedAt)<600000 && result.boats.some(b=>b.uid===c.uid)).length;
   $('#query-status').append(el('strong',demo ? '예시 조회 결과' : savedMode() ? '이전 자료 열람 · 현재 잔여석이 아닙니다' : `이번 조회 ${fresh}척 · 미확인 ${result.missingBoats.length}척`),el('p',result.latest ? `자료 기준 ${new Date(result.latest).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · 현재 잔여석은 공식 페이지에서 확인하세요.` : savedMode() ? '이 월의 저장 자료가 없습니다.' : '실시간 월 조회를 누르면 원본의 잔여석을 새로 확인합니다.'));
   if (result.missingBoats.length) { const missing=el('details');missing.id='missing-boats'; missing.append(el('summary',`미확인 선박 ${result.missingBoats.length}척 보기`),el('p',result.missingBoats.map(b=>b.name).join(' · '))); $('#query-status').append(missing); }
-  if (result.failures.length) $('#query-status').append(el('p',`${result.failures.length}척에 수집 실패 이력이 있습니다. 현재 예약 가능 여부는 확인되지 않았습니다.`,'notice'));
+  const failures=allSunsang?result.failures.filter(isRequestFailure):result.failures;
+  if (failures.length) $('#query-status').append(el('p',`${failures.length}척에 수집 실패 이력이 있습니다. 현재 예약 가능 여부는 확인되지 않았습니다.`,'notice'));
   const sunsang=result.boats.filter(b=>boatPlatform(b)==='sunsang24'),linked=sunsang.filter(b=>publicRouteForBoat(b.uid)).length;
   if(sunsang.length) $('#query-status').append(el('p',`선상24 선택 ${sunsang.length}척 중 공개 예약표 연동 ${linked}척${linked<sunsang.length?` · 주소 미확인 ${sunsang.length-linked}척은 공식 페이지 확인 필요`:''}`));
   restoreStatus();
@@ -336,13 +337,17 @@ $('#query-form').addEventListener('submit',async event=>{
     },allSunsang ? {perPlatform:3,groupBy:boat=>publicRouteForBoat(boat.uid)?.host || ''}:useApi ? {perPlatform:3}:1);
     if(previewTimer) clearTimeout(previewTimer);
     const updated=applyLiveResults(candidate,month,result.rows); await saveState(updated);state=updated;undoState=null;$('#undo').hidden=true;
-    const ok=result.rows.filter(r=>r.result.status==='ALLOWED_READABLE').length, failed=result.rows.length-ok, unattempted=result.total-result.rows.length;
-    const timedOut=!!deadline?.aborted && result.cancelled && !liveController.signal.aborted;
-    const complete=!result.cancelled && !result.stopped && !failed && !unattempted;
-    queryOutcome=complete ? queryMonth(tierQueryState(updated),{month,requiredPeople,tier,search,matchingOnly}).events.length?'success':'empty':result.cancelled && !timedOut?'cancelled':ok?'partial':'error';
     const counts=requestCounts(boats,result.rows);
+    const {success:ok,unqueried:unattempted}=counts;
+    const incomplete=counts.total>ok;
+    const noReadableSources=allSunsang && !ok && !counts.failed && !unattempted;
+    const timedOut=!!deadline?.aborted && result.cancelled && !liveController.signal.aborted;
+    const complete=!result.cancelled && !result.stopped && !incomplete;
+    queryOutcome=complete?queryMonth(tierQueryState(updated),{month,requiredPeople,tier,search,matchingOnly}).events.length?'success':'empty'
+      :result.cancelled && !timedOut?'cancelled':ok?'partial':noReadableSources?'unavailable':'error';
     querySession={...requestSession,outcome:queryOutcome,counts};
-    const outcome=timedOut?'조회 시간 한도 도달':result.cancelled?'조회 취소':result.stopped?'조회 중단':failed || unattempted?ok?'조회 일부 완료':'조회 실패':'조회 완료';
+    const outcome=timedOut?'조회 시간 한도 도달':result.cancelled?'조회 취소':result.stopped?'조회 중단'
+      :incomplete?ok?'조회 일부 완료':noReadableSources?'원본 미확인':'조회 실패':'조회 완료';
     progress.finish(outcome);
     const status=`${outcome} · 성공 ${ok}척 · ${countIssues(counts,allSunsang)} · 미조회 ${unattempted}척 · ${((performance.now()-started)/1000).toFixed(1)}초`;
     $('#live-progress').textContent=status; say(status+' · 이번에 확인한 잔여석만 표시합니다.');

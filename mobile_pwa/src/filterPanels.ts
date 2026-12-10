@@ -1,4 +1,4 @@
-export type QueryOutcome='loading'|'success'|'empty'|'partial'|'error'|'cancelled';
+export type QueryOutcome='loading'|'success'|'empty'|'partial'|'unavailable'|'error'|'cancelled';
 export type QueryIssue='scope'|'offline'|'api'|'invalid'|'storage';
 const panels=['region-toggle','species-toggle'];
 export function finishFilterPanels(root:HTMLElement,outcome:QueryOutcome,issue?:QueryIssue):void {

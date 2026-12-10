@@ -1,4 +1,4 @@
-import type {AppState,Boat,Filter} from './models';
+import type {AppState,Boat,Failure,Filter} from './models';
 import type {LiveRow} from './liveQuery';
 import type {QueryOutcome,QueryIssue} from './filterPanels';
 import type {queryMonth} from './monthlyQuery';
@@ -19,7 +19,7 @@ export interface QuerySession {
   message?:string;
   counts?:ReturnType<typeof requestCounts>;
 }
-const LABELS:Record<QueryOutcome,string>={loading:'조회 중',success:'완료',empty:'완료',partial:'일부 완료',error:'실패',cancelled:'취소'};
+const LABELS:Record<QueryOutcome,string>={loading:'조회 중',success:'완료',empty:'완료',partial:'일부 완료',unavailable:'원본 미확인',error:'실패',cancelled:'취소'};
 /** Request identity only: presentation search/species and legacy selection never affect it. */
 export function queryScopeFingerprint(state:AppState,tier:Filter=readTierFilter(state.selectedTiers)):string {
   const region=readRegionFilter(state.selectedRegion);
@@ -48,6 +48,10 @@ export function requestCounts(boats:Boat[],rows:LiveRow[]) {
 export function countIssues(counts:ReturnType<typeof requestCounts>,split:boolean):string {
   if(!split) return `실패/미지원 ${counts.failed+counts.unlinked+counts.unverified+counts.restricted}척`;
   return `조회 실패 ${counts.failed}척 · 미연동 ${counts.unlinked}척 · 일정 미확인 ${counts.unverified}척 · 접근 제한 ${counts.restricted}척`;
+}
+/** An unreadable source has no booking result and may have no request failure. */
+export function isRequestFailure(failure:Failure):boolean {
+  return failure.status!=='BLOCKED' && !['unsupported_source','unverified','permission_denied','access_restricted','auth_or_cookie_blocked'].includes(failure.code);
 }
 function setText(node:HTMLElement,value:string) {if(node.textContent!==value) node.textContent=value;}
 
@@ -81,7 +85,7 @@ export function renderQueryFeedback(root:HTMLElement,state:AppState,result:Retur
   const recent=Number.isFinite(age) && age>=-60000 && age<=FRESH_MS;
   setText(get('last-observed'),latest?`관측 ${new Date(latest).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · ${history?'이전 자료':!navigator.onLine?'오프라인 · 새 확인 필요':recent?'조회 당시 정보':'시간 경과 · 새 조회 필요'}`:'관측 시각 · 확인된 자료 없음');
   const filteredEmpty=(outcome==='success' || outcome==='empty') && !result.events.length;
-  const recover=!history && (changed || noTargets || filteredEmpty || outcome==='error' || outcome==='partial' || outcome==='cancelled' || outcome==='empty');
+  const recover=!history && (changed || noTargets || filteredEmpty || outcome==='error' || outcome==='partial' || outcome==='unavailable' || outcome==='cancelled' || outcome==='empty');
   get('query-recovery').hidden=!recover;
   for(const [id,visible] of Object.entries({'recovery-fleet':noTargets && tier!=='sunsang-fleet','recovery-region':noTargets || issue==='scope' || filteredEmpty,'recovery-tiers':noTargets,'recovery-species':!noTargets && filteredEmpty,'recovery-query':recover,'recovery-api':issue==='api','recovery-storage':issue==='storage','recovery-official':!noTargets && recover})) get(id).hidden=!visible;
 }
