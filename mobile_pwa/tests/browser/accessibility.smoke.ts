@@ -107,15 +107,19 @@ test('regional tides load December and future months without changing reservatio
 
 test('booking groups and calendar stay synchronized after a fresh query',async({page})=>{
   const query=page.locator('#query-submit');
+  await expect(page.locator('#tide-loading')).toContainText('갱신 완료');
   await query.click();await expect(page.locator('#query-result-state')).toHaveText('완료');
   const date=await page.locator('#month').inputValue()+'-06',cell=page.locator('[data-date="'+date+'"]');
   await expect(cell).toContainText('4척 가능');
   await page.locator('#fixture-scenario').selectOption('booking-status');
   await query.click();await expect(page.locator('#query-result-state')).toHaveText('완료');
   await expect(cell.locator('.calendar-boat-name')).toHaveText(['반응형 시험 2호']);
-  await cell.click();
+  await cell.press('Enter');
   for(const selector of ['#day-view','#month-results']) {
-    if(selector==='#month-results') await page.locator('#view-list').click();
+    if(selector==='#month-results') {
+      await page.locator('#view-list').press('Enter');
+      await expect(page.locator('#view-list')).toHaveAttribute('aria-pressed','true');
+    }
     const view=page.locator(selector),groups=view.locator('.booking-group-title');
     await expect(groups).toHaveText(['예약 가능 · 1척','예약 불가 · 2척','예약 여부 확인 불가 · 1척']);
     await expect(view.locator('[data-booking-group=unavailable] .booking-disabled')).toHaveCount(2);
