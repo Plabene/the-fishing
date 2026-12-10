@@ -78,6 +78,10 @@ test('whole fleet adds published unassigned boats, shares host reads and applies
     expect(el('#query-result-state').textContent).toBe('원본 미확인');
     expect(el('#query-result-counts').textContent).toContain('조회 실패 0척');
     expect(el('#query-status').textContent).not.toContain('수집 실패 이력');
+    await click('#view-list');
+    expect(el('#month-results').textContent).toContain('아직 확인하지 못한 선박');
+    expect(el('#month-results').textContent).not.toContain('조회에 실패한 선박');
+    await click('#view-calendar');
     expect(el('#day-view').textContent).not.toContain('오천 프로낚시');
     await click('[data-tier=tier1]');await click('#query-submit');
     expect(urls().at(-1)?.searchParams.get('uid')).toBe('9977');
