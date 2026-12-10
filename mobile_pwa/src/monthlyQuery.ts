@@ -1,7 +1,7 @@
 import { type AppState, type Filter, type Observation, type SpeciesSelection } from './models';
 import { eligibleBoats } from './tierQuery';
 import { eventStatus } from './availabilityStore';
-import { eventSpecies, matchesIncludedSpecies, matchesSpecies, speciesFilterKey, speciesLabel } from './species';
+import { eventSpecies, includedSpecies, matchesIncludedSpecies, matchesSpecies, speciesFilterKey, speciesLabel } from './species';
 
 export interface MonthQuery { month:string; requiredPeople:number; tier:Filter; search:string; matchingOnly:boolean; species?:SpeciesSelection; excludedSpeciesKeys?:string[]; includeSpecies?:boolean }
 export function validateQuery(query:MonthQuery):void {
@@ -26,13 +26,21 @@ export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
   };
   const speciesCounts=new Map<string,number>();
   const rawSpeciesCounts=new Map<string,number>();
-  for(const e of raw) {const key=eventSpecies(e);rawSpeciesCounts.set(key,(rawSpeciesCounts.get(key) || 0)+1);}
-  for(const e of raw) if(!query.matchingOnly || meetsPeople(e)) {const key=eventSpecies(e);speciesCounts.set(key,(speciesCounts.get(key) || 0)+1);}
   const excluded=new Set((query.excludedSpeciesKeys ?? state.excludedSpeciesKeys ?? []).map(speciesFilterKey).filter(key=>key!==null));
   const species=query.species ?? state.selectedSpecies ?? 'all';
   const includeSpecies=query.includeSpecies ?? (query.tier==='sunsang-fleet' && !state.sunsangExactSpecies);
-  const matchSpecies=includeSpecies?matchesIncludedSpecies:matchesSpecies;
-  const all=raw.filter(e=>{const key=eventSpecies(e);return !excluded.has(key) && matchSpecies(key,species);});
+  const includedCounts=new Map<string,number>();
+  const all=raw.filter(e=>{
+    const key=eventSpecies(e);
+    rawSpeciesCounts.set(key,(rawSpeciesCounts.get(key) || 0)+1);
+    const visible=!query.matchingOnly || meetsPeople(e);
+    if(visible) speciesCounts.set(key,(speciesCounts.get(key) || 0)+1);
+    if(excluded.has(key)) return false;
+    if(includeSpecies && visible) {
+      for(const fish of includedSpecies(key,e.trip)) includedCounts.set(fish,(includedCounts.get(fish) || 0)+1);
+    }
+    return includeSpecies?matchesIncludedSpecies(key,species,e.trip):matchesSpecies(key,species);
+  });
   const matches=all.filter(meetsPeople), events=query.matchingOnly ? matches : all;
   const days=[...new Set(events.map(e=>e.date))];
   const checked=new Set((state.monthChecks || []).filter(c=>c.month===query.month && c.requiredPeople<=query.requiredPeople && ids.has(c.uid)).map(c=>c.uid));
@@ -41,6 +49,6 @@ export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
   const dates=sourceRaw.flatMap(e=>e.observedAt ? [e.observedAt] : []);
   dates.push(...(state.monthChecks || []).filter(c=>c.month===query.month && ids.has(c.uid)).map(c=>c.observedAt));
   dates.sort((a,b)=>Date.parse(b)-Date.parse(a));
-  return {events,all,matches,days,boats,speciesCounts,rawSpeciesCounts,checkedCount:checked.size,missingBoats:boats.filter(b=>!checked.has(b.uid)),failures,latest:dates[0] || null,
+  return {events,all,matches,days,boats,speciesCounts,rawSpeciesCounts,includedCounts,checkedCount:checked.size,missingBoats:boats.filter(b=>!checked.has(b.uid)),failures,latest:dates[0] || null,
     liveCount:events.filter(e=>eventStatus(e,context,now)==='AVAILABLE').length};
 }

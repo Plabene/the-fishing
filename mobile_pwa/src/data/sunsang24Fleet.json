@@ -1,5 +1,5 @@
 {
-  "version": "5f8e10d385eeab37",
+  "version": "f1e8f7cf9b1eb1aa",
   "source": "PC catalog plus verified public provider directories; no seat data",
   "boats": [
     {
@@ -1442,6 +1442,23 @@
       "observedAt": "2026-08-11T13:36:11+09:00"
     },
     {
+      "shipId": "686",
+      "uid": "sunsang24:ship:686",
+      "name": "한길피싱",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "고흥",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=686",
+      "observedAt": "2026-12-10T08:22:27.523Z",
+      "sourceUrl": "https://hangil.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
+    },
+    {
       "shipId": "693",
       "uid": "sunsang24:ship:693",
       "name": "용왕낚시",
@@ -1640,7 +1657,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=732",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://mon.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "743",
@@ -2030,7 +2049,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=873",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://dolsan.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "884",
@@ -2754,7 +2775,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1137",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://bada114.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1139",
@@ -2815,7 +2838,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1153",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://jungwonho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1157",
@@ -2857,7 +2882,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1170",
-      "observedAt": "2026-09-11T17:29:52+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://sunny.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1172",
@@ -3039,7 +3066,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1235",
-      "observedAt": "2026-09-11T17:29:52+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://jun.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1238",
@@ -3496,7 +3525,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1397",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://kangproho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1402",
@@ -3804,7 +3835,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1507",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://badaroofishing.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1517",
@@ -3832,7 +3865,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1520",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://jangbogofishing.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1525",
@@ -3977,7 +4012,26 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1594",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://cham.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
+    },
+    {
+      "shipId": "1595",
+      "uid": "sunsang24:ship:1595",
+      "name": "나로도 뉴다온호",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "고흥",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=1595",
+      "observedAt": "2026-12-10T08:22:27.525Z",
+      "sourceUrl": "https://newdaon.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
     },
     {
       "shipId": "1607",
@@ -4143,7 +4197,9 @@
       "areaId": "462",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1659",
-      "observedAt": "2026-08-31T10:24:55+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://starfishingho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1665",
@@ -4185,7 +4241,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1709",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://daebakfishing.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1710",
@@ -4215,7 +4273,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1726",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://daonho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1733",
@@ -4229,7 +4289,26 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1733",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://eunhye.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
+    },
+    {
+      "shipId": "1750",
+      "uid": "sunsang24:ship:1750",
+      "name": "제니스1호",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "고흥",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=1750",
+      "observedAt": "2026-12-10T08:22:27.525Z",
+      "sourceUrl": "https://zenith.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
     },
     {
       "shipId": "1755",
@@ -4257,7 +4336,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1772",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://gentle.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1773",
@@ -4287,7 +4368,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1783",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://link.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1797",
@@ -4335,7 +4418,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1799",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://revenge.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1804",
@@ -4363,7 +4448,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1811",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://jeonguk.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1823",
@@ -4377,7 +4464,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1823",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://roa.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1825",
@@ -4391,7 +4480,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1825",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://jinbada.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1828",
@@ -4436,7 +4527,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1837",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://poongnyun.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1845",
@@ -4615,7 +4708,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1893",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://supreme.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1906",
@@ -4629,7 +4724,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1906",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://mecca.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1907",
@@ -4660,7 +4757,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1915",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://gentle.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1948",
@@ -4674,7 +4773,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1948",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://bonita.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1950",
@@ -4739,7 +4840,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1956",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://hbk.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1957",
@@ -4827,6 +4930,23 @@
       "url": "https://www.sunsang24.com/ship/list?ship_no=1976",
       "observedAt": "2026-12-10T06:11:19.930Z",
       "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
+    },
+    {
+      "shipId": "1978",
+      "uid": "sunsang24:ship:1978",
+      "name": "어촌호",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "여수",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=1978",
+      "observedAt": "2026-12-10T08:22:30.254Z",
+      "sourceUrl": "https://eochon.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
       "calendarObserved": true
     },
     {
@@ -5205,7 +5325,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2074",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://gentle.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2078",
@@ -5219,7 +5341,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2078",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://newseastar.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2079",
@@ -5251,6 +5375,23 @@
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2083",
       "observedAt": "2026-08-11T13:36:11+09:00"
+    },
+    {
+      "shipId": "2084",
+      "uid": "sunsang24:ship:2084",
+      "name": "비치호",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "고흥",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=2084",
+      "observedAt": "2026-12-10T08:22:30.083Z",
+      "sourceUrl": "https://beach.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
     },
     {
       "shipId": "2085",
@@ -5483,7 +5624,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2120",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://discovery.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2122",
@@ -5539,7 +5682,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2144",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://sungshin.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2148",
@@ -5581,7 +5726,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2167",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://jinyeong.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2171",
@@ -5673,7 +5820,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2195",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://singangsudo.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2210",
@@ -5687,7 +5836,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2210",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://wonda.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2211",
@@ -5729,7 +5880,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2214",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://sinseong.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2215",
@@ -5743,7 +5896,9 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2215",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://eunbi.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2219",
@@ -5757,7 +5912,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2219",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://haetae.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2223",
@@ -5844,7 +6001,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2240",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://haemingway.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2246",
@@ -5970,7 +6129,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2286",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://ysace.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2288",
@@ -6150,7 +6311,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2325",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://yasu.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2328",
@@ -6499,7 +6662,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2394",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://pointho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2405",
@@ -6513,7 +6678,9 @@
       "areaId": "462",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2405",
-      "observedAt": "2026-08-11T19:08:59+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://newace.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2409",
@@ -6527,7 +6694,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2409",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://bluemir.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2413",
@@ -6640,7 +6809,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2423",
-      "observedAt": "2026-08-12T09:38:42+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://bluehole.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2424",
@@ -6668,7 +6839,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2425",
-      "observedAt": "2026-08-11T11:01:15+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://big.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2426",
@@ -6696,7 +6869,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2429",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://hm.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2442",
@@ -7284,7 +7459,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2580",
-      "observedAt": "2026-09-14T19:51:21+09:00"
+      "observedAt": "2026-12-10T08:19:39.083Z",
+      "sourceUrl": "https://marinefishing.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2584",
@@ -7503,6 +7680,23 @@
       "observedAt": "2026-09-03T12:01:07+09:00"
     },
     {
+      "shipId": "2631",
+      "uid": "sunsang24:ship:2631",
+      "name": "참피온2호",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "여수",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=2631",
+      "observedAt": "2026-12-10T08:22:32.645Z",
+      "sourceUrl": "https://championfishing.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
+    },
+    {
       "shipId": "2632",
       "uid": "sunsang24:ship:2632",
       "name": "삼성호",
@@ -7537,6 +7731,23 @@
       "calendarObserved": true
     },
     {
+      "shipId": "2698",
+      "uid": "sunsang24:ship:2698",
+      "name": "박프로2호",
+      "port": "",
+      "departureArea": "",
+      "province": "전라남도",
+      "local": "고흥",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=2698",
+      "observedAt": "2026-12-10T08:22:30.044Z",
+      "sourceUrl": "https://parkpro.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
+    },
+    {
       "shipId": "2710",
       "uid": "sunsang24:ship:2710",
       "name": "에이스호",
@@ -7559,7 +7770,7 @@
     "coverage": "registered-public-providers-only",
     "complete": false,
     "listed": 173,
-    "retained": 332,
+    "retained": 339,
     "conflicts": [],
     "sources": [
       {

@@ -53,6 +53,8 @@ test('a recognized empty calendar reads successfully, but an incomplete shell re
   expect(parsePublicMonth(shell('1976'),host,'2026-10',at())).toMatchObject({status:'ALLOWED_READABLE',events:[],shipIds:['1976','2171']});
   expect(()=>parsePublicMonth(shell('1976','<table id="d2026-10-25"></table>'),host,'2026-10',at())).toThrow();
   expect(()=>parsePublicMonth(shell('abc'),host,'2026-10',at())).toThrow();
+  const unverified=shell('99999').replace(nav,'');
+  expect(parsePublicMonth(unverified,host,'2026-10',at())).toMatchObject({status:'UNVERIFIED',events:[],httpStatus:200});
 });
 
 test('known trips survive unavailable and absent seat states without inventing a count',()=>{

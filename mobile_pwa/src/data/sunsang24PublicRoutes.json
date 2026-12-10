@@ -765,6 +765,416 @@
       ],
       "evidenceUrl": "https://kingkong.sunsang24.com/ship/schedule_fleet/202611",
       "verifiedAt": "2026-10-28"
+    },
+    {
+      "host": "mon.sunsang24.com",
+      "ships": [
+        "732"
+      ],
+      "evidenceUrl": "https://mon.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "dolsan.sunsang24.com",
+      "ships": [
+        "873"
+      ],
+      "evidenceUrl": "https://dolsan.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "bada114.sunsang24.com",
+      "ships": [
+        "1137"
+      ],
+      "evidenceUrl": "https://bada114.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "jungwonho.sunsang24.com",
+      "ships": [
+        "1153"
+      ],
+      "evidenceUrl": "https://jungwonho.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "sunny.sunsang24.com",
+      "ships": [
+        "1170"
+      ],
+      "evidenceUrl": "https://sunny.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "jun.sunsang24.com",
+      "ships": [
+        "1235"
+      ],
+      "evidenceUrl": "https://jun.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "kangproho.sunsang24.com",
+      "ships": [
+        "1397"
+      ],
+      "evidenceUrl": "https://kangproho.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "badaroofishing.sunsang24.com",
+      "ships": [
+        "1507"
+      ],
+      "evidenceUrl": "https://badaroofishing.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "jangbogofishing.sunsang24.com",
+      "ships": [
+        "1520"
+      ],
+      "evidenceUrl": "https://jangbogofishing.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "cham.sunsang24.com",
+      "ships": [
+        "1594"
+      ],
+      "evidenceUrl": "https://cham.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "starfishingho.sunsang24.com",
+      "ships": [
+        "1659"
+      ],
+      "evidenceUrl": "https://starfishingho.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "daebakfishing.sunsang24.com",
+      "ships": [
+        "1709"
+      ],
+      "evidenceUrl": "https://daebakfishing.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "daonho.sunsang24.com",
+      "ships": [
+        "1726"
+      ],
+      "evidenceUrl": "https://daonho.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "eunhye.sunsang24.com",
+      "ships": [
+        "1733"
+      ],
+      "evidenceUrl": "https://eunhye.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "gentle.sunsang24.com",
+      "ships": [
+        "1772",
+        "1915",
+        "2074"
+      ],
+      "evidenceUrl": "https://gentle.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "link.sunsang24.com",
+      "ships": [
+        "1783"
+      ],
+      "evidenceUrl": "https://link.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "revenge.sunsang24.com",
+      "ships": [
+        "1799"
+      ],
+      "evidenceUrl": "https://revenge.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "jeonguk.sunsang24.com",
+      "ships": [
+        "1811"
+      ],
+      "evidenceUrl": "https://jeonguk.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "roa.sunsang24.com",
+      "ships": [
+        "1823"
+      ],
+      "evidenceUrl": "https://roa.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "jinbada.sunsang24.com",
+      "ships": [
+        "1825"
+      ],
+      "evidenceUrl": "https://jinbada.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "poongnyun.sunsang24.com",
+      "ships": [
+        "1837"
+      ],
+      "evidenceUrl": "https://poongnyun.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "supreme.sunsang24.com",
+      "ships": [
+        "1893"
+      ],
+      "evidenceUrl": "https://supreme.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "mecca.sunsang24.com",
+      "ships": [
+        "1906"
+      ],
+      "evidenceUrl": "https://mecca.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "bonita.sunsang24.com",
+      "ships": [
+        "1948"
+      ],
+      "evidenceUrl": "https://bonita.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "hbk.sunsang24.com",
+      "ships": [
+        "1956"
+      ],
+      "evidenceUrl": "https://hbk.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "newseastar.sunsang24.com",
+      "ships": [
+        "2078"
+      ],
+      "evidenceUrl": "https://newseastar.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "discovery.sunsang24.com",
+      "ships": [
+        "2120"
+      ],
+      "evidenceUrl": "https://discovery.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "sungshin.sunsang24.com",
+      "ships": [
+        "2144"
+      ],
+      "evidenceUrl": "https://sungshin.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "jinyeong.sunsang24.com",
+      "ships": [
+        "2167"
+      ],
+      "evidenceUrl": "https://jinyeong.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "singangsudo.sunsang24.com",
+      "ships": [
+        "2195"
+      ],
+      "evidenceUrl": "https://singangsudo.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "wonda.sunsang24.com",
+      "ships": [
+        "2210"
+      ],
+      "evidenceUrl": "https://wonda.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "sinseong.sunsang24.com",
+      "ships": [
+        "2214"
+      ],
+      "evidenceUrl": "https://sinseong.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "eunbi.sunsang24.com",
+      "ships": [
+        "2215"
+      ],
+      "evidenceUrl": "https://eunbi.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "haetae.sunsang24.com",
+      "ships": [
+        "2219"
+      ],
+      "evidenceUrl": "https://haetae.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "haemingway.sunsang24.com",
+      "ships": [
+        "2240"
+      ],
+      "evidenceUrl": "https://haemingway.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "ysace.sunsang24.com",
+      "ships": [
+        "2286"
+      ],
+      "evidenceUrl": "https://ysace.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "yasu.sunsang24.com",
+      "ships": [
+        "2325"
+      ],
+      "evidenceUrl": "https://yasu.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "pointho.sunsang24.com",
+      "ships": [
+        "2394"
+      ],
+      "evidenceUrl": "https://pointho.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "newace.sunsang24.com",
+      "ships": [
+        "2405"
+      ],
+      "evidenceUrl": "https://newace.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "bluemir.sunsang24.com",
+      "ships": [
+        "2409"
+      ],
+      "evidenceUrl": "https://bluemir.sunsang24.com/ship/schedule_fleet/202612",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "bluehole.sunsang24.com",
+      "ships": [
+        "2423"
+      ],
+      "evidenceUrl": "https://bluehole.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "big.sunsang24.com",
+      "ships": [
+        "2425"
+      ],
+      "evidenceUrl": "https://big.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "hm.sunsang24.com",
+      "ships": [
+        "2429"
+      ],
+      "evidenceUrl": "https://hm.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "marinefishing.sunsang24.com",
+      "ships": [
+        "2580"
+      ],
+      "evidenceUrl": "https://marinefishing.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "hangil.sunsang24.com",
+      "ships": [
+        "686"
+      ],
+      "evidenceUrl": "https://hangil.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "zenith.sunsang24.com",
+      "ships": [
+        "1750"
+      ],
+      "evidenceUrl": "https://zenith.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "newdaon.sunsang24.com",
+      "ships": [
+        "1595"
+      ],
+      "evidenceUrl": "https://newdaon.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "parkpro.sunsang24.com",
+      "ships": [
+        "2698"
+      ],
+      "evidenceUrl": "https://parkpro.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "beach.sunsang24.com",
+      "ships": [
+        "2084"
+      ],
+      "evidenceUrl": "https://beach.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "eochon.sunsang24.com",
+      "ships": [
+        "1978"
+      ],
+      "evidenceUrl": "https://eochon.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "championfishing.sunsang24.com",
+      "ships": [
+        "2631"
+      ],
+      "evidenceUrl": "https://championfishing.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
     }
   ]
 }

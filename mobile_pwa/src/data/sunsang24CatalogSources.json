@@ -893,6 +893,465 @@
       "locationToken": "여수시",
       "regionEvidenceUrl": "https://newgiant.sunsang24.com/ship/schedule_fleet",
       "portByShip": {}
+    },
+    {
+      "host": "mon.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://mon.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "dolsan.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://dolsan.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "bada114.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://bada114.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "jungwonho.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://jungwonho.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "sunny.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://sunny.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "jun.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://jun.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "kangproho.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://kangproho.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "badaroofishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://badaroofishing.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "jangbogofishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://jangbogofishing.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "cham.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://cham.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "starfishingho.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "강진",
+      "locationToken": "강진군",
+      "regionEvidenceUrl": "https://starfishingho.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "daebakfishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://daebakfishing.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "daonho.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://daonho.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "eunhye.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://eunhye.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "gentle.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://gentle.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "link.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://link.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "revenge.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://revenge.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "jeonguk.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://jeonguk.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "roa.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://roa.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "jinbada.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://jinbada.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "poongnyun.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://poongnyun.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "supreme.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://supreme.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "mecca.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://mecca.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "bonita.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://bonita.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "hbk.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://hbk.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "newseastar.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://newseastar.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "discovery.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://discovery.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "sungshin.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://sungshin.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "jinyeong.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://jinyeong.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "singangsudo.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://singangsudo.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "wonda.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://wonda.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "sinseong.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://sinseong.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "eunbi.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://eunbi.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "haetae.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://haetae.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "haemingway.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://haemingway.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "ysace.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://ysace.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "yasu.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://yasu.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "pointho.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://pointho.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "newace.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "강진",
+      "locationToken": "강진군",
+      "regionEvidenceUrl": "https://newace.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "bluemir.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://bluemir.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "bluehole.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://bluehole.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "big.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://big.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "hm.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://hm.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "marinefishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://marinefishing.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "hangil.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://hangil.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "zenith.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://zenith.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "newdaon.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://newdaon.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "parkpro.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://parkpro.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "beach.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "고흥",
+      "locationToken": "고흥군",
+      "regionEvidenceUrl": "https://beach.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "eochon.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://eochon.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "championfishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://championfishing.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
     }
   ]
 }

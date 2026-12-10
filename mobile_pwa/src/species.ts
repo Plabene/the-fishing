@@ -72,10 +72,18 @@ export function matchesSpecies(key:string,selected:SpeciesSelection='all'):boole
   return selection.includes(speciesKey(key));
 }
 /** Search by a declared target fish while keeping the original combination intact. */
-export function matchesIncludedSpecies(key:string,selected:SpeciesSelection='all'):boolean {
+export function includedSpecies(key:string,trip=''):string[] {
+  const normalized=speciesKey(key);
+  if(normalized!==UNKNOWN_SPECIES) return normalized.split('+');
+  // A structured list can explicitly name targets and also contain unresolved
+  // categories. Preserve unknown for exact matches and index only whole aliases.
+  const parts=trip.normalize('NFKC').split(/[,;/\\+|&·ㆍᆞ]+/).map(part=>part.trim());
+  return [UNKNOWN_SPECIES,...new Set(parts.filter(part=>Object.hasOwn(aliases,part)).map(part=>aliases[part]))];
+}
+export function matchesIncludedSpecies(key:string,selected:SpeciesSelection='all',trip=''):boolean {
   const selection=speciesOptions(selected);
   if(selection==='all') return true;
-  const normalized=speciesKey(key),fish=normalized.split('+');
+  const normalized=speciesKey(key),fish=includedSpecies(normalized,trip);
   return selection.some(option=>option.includes('+')?option===normalized:fish.includes(option));
 }
 // Existing PC palette assignments for the common species; unknown remains gray.

@@ -220,7 +220,7 @@ function render() {
   const speciesReason=liveController?'선박 조회 중입니다. 완료 후 수집된 어종을 선택할 수 있습니다.':!speciesCounts.size ? (liveRows.length || savedMode()?'현재 월·지역·티어에 어종을 선택할 출조 정보가 없습니다.':'먼저 조회하기를 눌러 출조 정보를 불러오세요.') : '';
   renderSpeciesFilter($('#species-filter'),speciesCounts,state.selectedSpecies || 'all',state.excludedSpeciesKeys || [],(selectedSpecies,excludedSpeciesKeys)=>{
     resultLimit=50;void commit({...state,selectedSpecies,excludedSpeciesKeys},'어종 필터를 적용했습니다. 원본 조회 결과는 유지합니다.');
-  },speciesReason,result.speciesCounts,allSunsang?{include:!state.sunsangExactSpecies,onChange:include=>{
+  },speciesReason,result.speciesCounts,allSunsang?{include:!state.sunsangExactSpecies,includedCounts:result.includedCounts,resultCount:result.events.length,onChange:include=>{
     resultLimit=50;
     void commit({...state,sunsangExactSpecies:!include},include?'복합 출조도 포함해 어종을 표시합니다.':'선택한 어종 조합과 정확히 일치하는 출조를 표시합니다.');
   }}:undefined);

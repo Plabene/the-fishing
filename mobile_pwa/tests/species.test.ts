@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { expect, test } from 'vitest';
 import { parseHTML } from 'linkedom';
-import { speciesKey, speciesLabel, eventSpecies, matchesSpecies, speciesColor } from '../src/species';
+import { speciesKey, speciesLabel, eventSpecies, matchesSpecies, matchesIncludedSpecies, speciesColor } from '../src/species';
 import { parseCalendar } from '../src/providers/thefishingParser';
 import { queryMonth } from '../src/monthlyQuery';
 import { emptyState } from '../src/models';
@@ -37,4 +37,19 @@ test('exact species filters preserve raw records, coverage and month separation;
   expect(queryMonth(state,{...q,month:'2026-11'}).events).toHaveLength(0);expect(JSON.stringify(state.events)).toBe(raw);
   state.selectedSpecies='갑오징어';state.excludedSpeciesKeys=['문어'];const restored=importData(JSON.parse(exportData(state))).state;
   expect(restored.selectedSpecies).toEqual(['갑오징어']);expect(restored.excludedSpeciesKeys).toEqual(['문어']);expect(restored.events[0].speciesKey).toBe('주꾸미+갑오징어');
+});
+
+test('Sunsang24 inclusion finds a declared fish in an unresolved category list without making it an exact match',()=>{
+  const state=emptyState(),uid='sunsang24:ship:1811',month='2027-07';
+  const mixed='문어,주꾸미,민어,농어,붉바리,시즌어종,기타,갯바위,출조안내';
+  state.boats=[{...boat,uid,url:'https://www.sunsang24.com/ship/list?ship_no=1811'}];
+  state.events=[{id:'sunsang24-schedule-123',uid,date:month+'-09',trip:mixed,port:'',departure:'05:00',remaining:null,
+    verified:true,observedAt:new Date().toISOString(),reservationStatus:'closed',source:'api'}];
+  const q={month,requiredPeople:1,tier:'sunsang-fleet' as const,search:'',matchingOnly:false,species:'문어'};
+  expect(eventSpecies(state.events[0])).toBe('unknown');
+  const included=queryMonth(state,q);
+  expect(included.events[0].trip).toBe(mixed);
+  expect(included.includedCounts.get('문어')).toBe(1);
+  expect(queryMonth(state,{...q,includeSpecies:false}).events).toHaveLength(0);
+  expect(matchesIncludedSpecies('unknown','문어','문어 미정, 시즌어종')).toBe(false);
 });

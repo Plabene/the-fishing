@@ -36,7 +36,9 @@ export function parsePublicMonth(html:string,host:string,month:string,observedAt
   // An empty calendar must have the verified host identity and the actual
   // calendar shell. A month header alone can also appear in incomplete HTML.
   const knownHost=!!route?.ships.includes(hostId) || route?.ships.some(id=>declared.has(id));
-  const emptyCalendar=!!(container && knownHost && /^[1-9]\d{0,9}$/.test(hostId) && !cards.length && !container.querySelector('table[id^="d20"]'));
+  const emptyShell=!!(container && /^[1-9]\d{0,9}$/.test(hostId) && !cards.length && !container.querySelector('table[id^="d20"]'));
+  if(emptyShell && !knownHost && route?.ships.length) return {...failure('UNVERIFIED','공개 예약표는 열렸지만 이 월에 선박 ID를 확인할 수 없습니다.'),host,month,httpStatus:200};
+  const emptyCalendar=emptyShell && knownHost;
   const events:Observation[]=[],shipIds=new Set<string>(),seen=new Map<string,Observation>(),broken=new Map<string,string>(),unpublishedDates:Array<{shipId:string;date:string}>=[];
   for(const table of cards) {
     const ship=/(?:^|\s)ship_unit_ship_no_(\d+)(?:\s|$)/.exec(table.className)?.[1];
