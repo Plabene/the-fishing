@@ -26,8 +26,9 @@ test('public parser preserves explicit seats, species, departure; never booked t
     expect(event.remaining).toBeNull();expect(event.reservationStatus).toBe(state==='END'?'closed':'unknown');
   }
 });
-test('wrong month, missing ship identity, duplicates and mismatching action IDs fail closed',()=>{
-  for(const html of [page('', '2026-11'),page(card('99999')),page(card()+card()),page(card().replace('data-schedule_no="123"','data-schedule_no="456"')),page(card().replace('2026-10-25','2026-11-25'))]) expect(()=>parsePublicMonth(html,host,'2026-10',at())).toThrow();
+test('wrong month, missing ship identity, conflicting duplicates and mismatching action IDs fail closed',()=>{
+  for(const html of [page('', '2026-11'),page(card('99999')),page(card()+card('1976','123','2026-10-25','ING',8)),page(card().replace('data-schedule_no="123"','data-schedule_no="456"')),page(card().replace('2026-10-25','2026-11-25'))]) expect(()=>parsePublicMonth(html,host,'2026-10',at())).toThrow();
+  expect(parsePublicMonth(page(card()+card()),host,'2026-10',at()).events).toHaveLength(1);
 });
 
 test('one malformed vessel is isolated while siblings and their verified month remain readable',async()=>{
@@ -44,6 +45,24 @@ test('a verified whole-fleet month distinguishes an empty sibling from an uniden
   const provider=new Sunsang24PublicApi('https://fishing.example.workers.dev',async()=>Response.json(result));
   expect(await provider.readMonth(boat('2171'),'2026-10',signal())).toMatchObject({status:'ALLOWED_READABLE',events:[],fresh:true});
   expect(()=>parsePublicMonth(page('')+nav,host,'2026-10',at())).toThrow();
+});
+
+test('a recognized empty calendar reads successfully, but an incomplete shell remains unverified',()=>{
+  const nav='<button class="btn-schedule-ship" data-ship-list-no="2171">다른호</button>';
+  const shell=(id:string,contents='')=>`<input name="host_ship_no" value="${id}">${nav}<div class="ships_contents"><div class="container_calendar">${page('')}${contents}</div></div>`;
+  expect(parsePublicMonth(shell('1976'),host,'2026-10',at())).toMatchObject({status:'ALLOWED_READABLE',events:[],shipIds:['1976','2171']});
+  expect(()=>parsePublicMonth(shell('1976','<table id="d2026-10-25"></table>'),host,'2026-10',at())).toThrow();
+  expect(()=>parsePublicMonth(shell('abc'),host,'2026-10',at())).toThrow();
+});
+
+test('known trips survive unavailable and absent seat states without inventing a count',()=>{
+  for(const label of ['예약마감','만석','예약불가']) {
+    const html=card().replace(/<li class="remain">.*?<\/li>/,`<li class="remain">${label}</li>`);
+    expect(parsePublicMonth(page(html),host,'2026-10',at()).events[0]).toMatchObject({reservationStatus:'closed',remaining:null,reservationStatusLabel:label});
+  }
+  const noSeats=card().replace(/<li class="remain">.*?<\/li>/,'');
+  expect(parsePublicMonth(page(noSeats),host,'2026-10',at()).events[0]).toMatchObject({verified:false,remaining:null,reservationStatus:'unknown'});
+  expect(parsePublicMonth(page(card('1976','123','2026-10-25','ING',0)),host,'2026-10',at()).events[0]).toMatchObject({remaining:0,reservationStatusLabel:'만석'});
 });
 
 test('calendar retries a transient failure once within its total deadline but never retries 403 or parsing errors',async()=>{

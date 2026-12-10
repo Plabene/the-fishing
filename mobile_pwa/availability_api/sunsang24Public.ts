@@ -22,7 +22,7 @@ const failure=(status:ProviderResult['status'],message:string):PublicResult=>({.
 /** Port the PC's ship_unit/date/fish/remaining selectors; never read reservation names or memos. */
 export function parsePublicMonth(html:string,host:string,month:string,observedAt:string):PublicResult {
   const route=SUNSANG_PUBLIC_ROUTES.get(host);if(!reviewedPublicHost(host) || !validQuery('1',month)) throw new Error('확인되지 않은 공개 예약표');
-  const {document}=parseHTML(html),nav=document.querySelector('.month_nav')?.textContent || '';
+  const {document}=parseHTML(html),navNode=document.querySelector('.month_nav'),nav=navNode?.textContent || '';
   const ym=/(20\d\d)년\s*(\d{1,2})월/.exec(nav);
   if(!ym || `${ym[1]}-${ym[2].padStart(2,'0')}`!==month) throw new Error('원본 예약표의 조회 월이 다릅니다.');
   // Operator notices can embed copied old calendar HTML, including schedule IDs and seat counts.
@@ -30,8 +30,15 @@ export function parsePublicMonth(html:string,host:string,month:string,observedAt
   document.querySelectorAll('.small_event,.editor_memo_pc,.editor_memo_mobile').forEach(node=>node.remove());
   const declared=new Set([...document.querySelectorAll('button.btn-schedule-ship[data-ship-list-no]')].map(n=>n.getAttribute('data-ship-list-no') || '').filter(id=>/^[1-9]\d{0,9}$/.test(id)));
   const allowed=new Set([...(route?.ships || []),...declared]);
-  const events:Observation[]=[],shipIds=new Set<string>(),seen=new Map<string,string>(),broken=new Map<string,string>(),unpublishedDates:Array<{shipId:string;date:string}>=[];
-  for(const table of document.querySelectorAll('table.ship_unit')) {
+  const cards=[...document.querySelectorAll('table.ship_unit')];
+  const container=navNode?.closest('.ships_contents > .container_calendar');
+  const hostId=document.querySelector('input[name="host_ship_no"]')?.getAttribute('value') || '';
+  // An empty calendar must have the verified host identity and the actual
+  // calendar shell. A month header alone can also appear in incomplete HTML.
+  const knownHost=!!route?.ships.includes(hostId) || route?.ships.some(id=>declared.has(id));
+  const emptyCalendar=!!(container && knownHost && /^[1-9]\d{0,9}$/.test(hostId) && !cards.length && !container.querySelector('table[id^="d20"]'));
+  const events:Observation[]=[],shipIds=new Set<string>(),seen=new Map<string,Observation>(),broken=new Map<string,string>(),unpublishedDates:Array<{shipId:string;date:string}>=[];
+  for(const table of cards) {
     const ship=/(?:^|\s)ship_unit_ship_no_(\d+)(?:\s|$)/.exec(table.className)?.[1];
     if(!ship) throw new Error('일정의 선박 식별자가 없습니다.');
     if(!allowed.has(ship)) continue;
@@ -50,34 +57,43 @@ export function parsePublicMonth(html:string,host:string,month:string,observedAt
       if(remain.length!==1 || text(remain[0].textContent) || text(table.querySelector('.fishspecies #fish')?.textContent) || text(table.querySelector('.shiptime .detail')?.textContent) || remain[0].querySelector('[data-status_code]')?.getAttribute('data-status_code')) throw new Error('미등록 일정에 예약 정보가 있어 검증할 수 없습니다.');
       unpublishedDates.push({shipId:ship,date});shipIds.add(ship);continue;
     }
-    if(seen.has(schedule)) {broken.set(seen.get(schedule)!,'중복 일정 식별자');throw new Error('중복 일정 식별자');}
-    seen.set(schedule,ship);
     const remain=table.querySelectorAll('.ship_info2 .remain');
-    if(remain.length!==1) throw new Error('예약 상태 영역을 확인하지 못했습니다.');
-    const value=remain[0],label=text(value.textContent,160).replace(/\s+/g,' ');
-    const shipping=value.querySelector('.shipping_status'),code=shipping?.getAttribute('data-status_code');
+    if(remain.length>1) throw new Error('예약 상태 영역이 중복됩니다.');
+    const value=remain[0],label=text(value?.textContent,160).replace(/\s+/g,' ');
+    const shipping=value?.querySelector('.shipping_status'),code=shipping?.getAttribute('data-status_code');
     const action=table.querySelector('.btn_user_reservation[data-ship_status_code]');
     const seats=/^(?:출항확정\s*)?남은자리\s*(\d+)명(?:\s|예약|$)/.exec(label);
     let remaining=seats?Number(seats[1]):null;
     if(remaining!==null && remaining>10000) throw new Error('잔여석 범위 변경');
     // Closed/cancelled/telephone-only cards can contain capacity and booked counts. They are NOT seats.
-    const reservationStatus=code?scheduleStatus(code,shipping?.textContent):seats && action?.getAttribute('data-ship_status_code')==='ING'?'available':scheduleStatus('',shipping?.textContent);
+    const statusLabel=text(shipping?.textContent) || /^(예약\s*마감|만석|예약\s*불가)(?=\s|$)/.exec(label)?.[1];
+    const explicitStatus=scheduleStatus(code,statusLabel);
+    const reservationStatus=explicitStatus==='unknown' && !code && seats && action?.getAttribute('data-ship_status_code')==='ING'?'available':explicitStatus;
     if(reservationStatus!=='available') remaining=null;
     const trip=text(table.querySelector('.fishspecies #fish')?.textContent) || '출조 정보 미표시';
     const speciesKey=eventSpecies({trip}),time=text(table.querySelector('.shiptime .detail')?.textContent);
     const departure=/^(?:[01]\d|2[0-3]):[0-5]\d/.exec(time)?.[0] || '';
-    events.push({id:`sunsang24-schedule-${schedule}`,uid:`sunsang24:ship:${ship}`,date,trip,speciesKey,species:speciesLabel(speciesKey),departure,port:'',price:null,remaining,
-      verified:reservationStatus!=='unknown',reservationStatus,reservationStatusLabel:text(shipping?.textContent) || (seats?'예약가능':'상태 미확인'),
-      reservationUrl:`https://www.sunsang24.com/ship/list?ship_no=${ship}&sdate=${date}`,observedAt,source:'api'});
+    const event:Observation={id:`sunsang24-schedule-${schedule}`,uid:`sunsang24:ship:${ship}`,date,trip,speciesKey,species:speciesLabel(speciesKey),departure,port:'',price:null,remaining,
+      verified:reservationStatus!=='unknown',reservationStatus,reservationStatusLabel:statusLabel || (remaining===0?'만석':reservationStatus==='available'?'예약가능':'상태 미확인'),
+      reservationUrl:`https://www.sunsang24.com/ship/list?ship_no=${ship}&sdate=${date}`,observedAt,source:'api'};
+    const previous=seen.get(schedule);
+    if(previous) {
+      if(JSON.stringify(previous)===JSON.stringify(event)) continue;
+      broken.set(previous.uid.replace('sunsang24:ship:',''),'같은 일정 ID의 예약 정보가 다릅니다.');
+      throw new Error('같은 일정 ID의 예약 정보가 다릅니다.');
+    }
+    seen.set(schedule,event);
+    events.push(event);
     shipIds.add(ship);
     } catch(error) {broken.set(ship,error instanceof Error?error.message:'일정 구조 확인 실패');}
   }
   // A malformed vessel must never erase valid sibling schedules. Do not publish partial seats for the broken vessel.
   const valid=events.filter(e=>!broken.has(e.uid.replace('sunsang24:ship:','')));
-  if(!valid.length && !shipIds.size || events.length>2000 || unpublishedDates.length>10000) throw new Error('해당 월의 선박 일정을 확인하지 못했습니다. 공식 페이지에서 확인하세요.');
-  // Explicit fleet navigation + a verified month containing valid cards establishes an empty sibling calendar.
-  // A wholly empty/unrecognized document is still unverified, never invented as a successful empty month.
-  if(valid.length) for(const id of declared) shipIds.add(id);
+  if(emptyCalendar && allowed.has(hostId)) shipIds.add(hostId);
+  if(emptyCalendar) for(const id of declared) shipIds.add(id);
+  if(!shipIds.size && !broken.size || events.length>2000 || unpublishedDates.length>10000) throw new Error('해당 월의 선박 일정을 확인하지 못했습니다. 공식 페이지에서 확인하세요.');
+  // Explicit fleet navigation with a recognized calendar establishes an empty sibling calendar.
+  if(shipIds.size) for(const id of declared) shipIds.add(id);
   for(const id of broken.keys()) shipIds.delete(id);
   if(!shipIds.size) throw new Error('선박 일정 검증 실패: '+[...broken.values()][0]);
   return {status:'ALLOWED_READABLE',message:`공개 예약표 ${valid.length}개 일정 확인`,events:valid,host,month,shipIds:[...shipIds],shipFailures:[...broken].map(([shipId,message])=>({shipId,message})),unpublishedDates:unpublishedDates.filter(d=>!broken.has(d.shipId)),observedAt,source:'api',fresh:true,cached:false,httpStatus:200};

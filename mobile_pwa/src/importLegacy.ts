@@ -40,6 +40,10 @@ export function importData(input: unknown, current = emptyState()): { state: App
   const people = Number(backup ? root.requiredPeople : prefs.required_people);
   if (Number.isInteger(people) && people >= 1 && people <= 100) state.requiredPeople = people;
   if(backup && root.selectedSpecies!==undefined) state.selectedSpecies=readSpeciesSelection(root.selectedSpecies);
+  if(backup) {
+    delete state.sunsangExactSpecies;
+    if(root.sunsangExactSpecies===true) state.sunsangExactSpecies=true;
+  }
   if(backup) {delete state.selectedTiers;if(root.selectedTiers!==undefined) state.selectedTiers=readTierFilter(root.selectedTiers);}
   const excluded=backup ? root.excludedSpeciesKeys:prefs.excluded_species_keys;
   if(Array.isArray(excluded)) state.excludedSpeciesKeys=[...new Set(excluded.filter(v=>typeof v==='string').slice(0,200).map(speciesFilterKey).filter((key):key is string=>key!==null))];

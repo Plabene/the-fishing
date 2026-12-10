@@ -723,6 +723,42 @@
       "verifiedAt": "2026-10-28"
     },
     {
+      "host": "skyho.sunsang24.com",
+      "ships": ["915"],
+      "evidenceUrl": "https://skyho.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "cityfishing.sunsang24.com",
+      "ships": ["1327"],
+      "evidenceUrl": "https://cityfishing.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "kfishing.sunsang24.com",
+      "ships": ["2175"],
+      "evidenceUrl": "https://kfishing.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "mancool.sunsang24.com",
+      "ships": ["1342"],
+      "evidenceUrl": "https://mancool.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "topclass.sunsang24.com",
+      "ships": ["2098", "2099"],
+      "evidenceUrl": "https://topclass.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "newgiant.sunsang24.com",
+      "ships": ["1847"],
+      "evidenceUrl": "https://newgiant.sunsang24.com/ship/schedule_fleet",
+      "verifiedAt": "2026-12-10"
+    },
+    {
       "host": "kingkong.sunsang24.com",
       "ships": [
         "1121"

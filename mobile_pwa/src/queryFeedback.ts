@@ -9,6 +9,7 @@ import {TIERS} from './models';
 import {tierQueryBoats} from './tierQuery';
 import {canFocus} from './uiFocus';
 import {FRESH_MS} from './availabilityStore';
+import {uniqueFleet} from './fleetList';
 
 export interface QuerySession {
   month:string;
@@ -33,9 +34,20 @@ export function queryScopeChanged(state:AppState,tier:Filter,session:QuerySessio
   return !!session && session.scope!==queryScopeFingerprint(state,tier);
 }
 export function requestCounts(boats:Boat[],rows:LiveRow[]) {
-  const ids=new Set(boats.map(b=>b.uid)),responses=new Map(rows.filter(r=>ids.has(r.boat.uid)).map(r=>[r.boat.uid,r.result]));
-  const success=[...responses.values()].filter(r=>r.status==='ALLOWED_READABLE').length;
-  return {total:ids.size,success,failed:responses.size-success,unqueried:ids.size-responses.size};
+  const ids=new Set(uniqueFleet(boats).map(b=>b.uid)),responses=new Map(rows.filter(r=>ids.has(r.boat.uid)).map(r=>[r.boat.uid,r.result.status]));
+  let success=0,failed=0,unlinked=0,unverified=0,restricted=0;
+  for(const status of responses.values()) {
+    if(status==='ALLOWED_READABLE') success++;
+    else if(status==='UNSUPPORTED_SOURCE') unlinked++;
+    else if(status==='UNVERIFIED') unverified++;
+    else if(['ACCESS_RESTRICTED','AUTH_OR_COOKIE_BLOCKED','PERMISSION_DENIED'].includes(status)) restricted++;
+    else failed++;
+  }
+  return {total:ids.size,success,failed,unlinked,unverified,restricted,unqueried:ids.size-responses.size};
+}
+export function countIssues(counts:ReturnType<typeof requestCounts>,split:boolean):string {
+  if(!split) return `실패/미지원 ${counts.failed+counts.unlinked+counts.unverified+counts.restricted}척`;
+  return `조회 실패 ${counts.failed}척 · 미연동 ${counts.unlinked}척 · 일정 미확인 ${counts.unverified}척 · 접근 제한 ${counts.restricted}척`;
 }
 function setText(node:HTMLElement,value:string) {if(node.textContent!==value) node.textContent=value;}
 
@@ -53,7 +65,8 @@ export function renderQueryFeedback(root:HTMLElement,state:AppState,result:Retur
   get('query-feedback').dataset.outcome=history?mode:changed?'changed':noTargets?'empty':outcome || 'idle';
   const requested=!!current && !['scope','invalid'].includes(issue || '') && !history;
   const preflight=session?.issue && ['scope','invalid','offline','api'].includes(session.issue);
-  const countText=history?'저장 자료의 선박 수는 이번 실시간 확인 수가 아닙니다.':changed && session?`이전 조건의 ${preflight?'조회 전 점검':'조회'}: ${LABELS[session.outcome]} · ${session.month} · ${counts.total}척 · 확인 ${counts.success}척 · 실패/미지원 ${counts.failed}척 · 미조회 ${counts.unqueried}척`:requested?`${state.month} ${issue==='offline' || issue==='api'?'요청 전 대상':'마지막 요청 대상'} ${counts.total}척 · 확인 ${counts.success}척 · 실패/미지원 ${counts.failed}척 · ${outcome==='loading'?'대기':'미조회'} ${counts.unqueried}척`:'실시간 요청 전 · 지역·티어를 정한 뒤 조회하기를 누르세요.';
+  const issues=countIssues(counts,tier==='sunsang-fleet');
+  const countText=history?'저장 자료의 선박 수는 이번 실시간 확인 수가 아닙니다.':changed && session?`이전 조건의 ${preflight?'조회 전 점검':'조회'}: ${LABELS[session.outcome]} · ${session.month} · ${counts.total}척 · 확인 ${counts.success}척 · ${issues} · 미조회 ${counts.unqueried}척`:requested?`${state.month} ${issue==='offline' || issue==='api'?'요청 전 대상':'마지막 요청 대상'} ${counts.total}척 · 확인 ${counts.success}척 · ${issues} · ${outcome==='loading'?'대기':'미조회'} ${counts.unqueried}척`:'실시간 요청 전 · 지역·티어를 정한 뒤 조회하기를 누르세요.';
   setText(get('query-result-state'),label);
   setText(get('query-result-counts'),countText);
   let note=history?'현재 잔여석이 아닙니다. 실시간 모드에서 새로 조회하거나 공식 페이지를 확인하세요.':outcome==='loading'?'확인된 선박부터 표시합니다. 아직 응답하지 않은 선박은 미확인입니다.':result.missingBoats.length?`현재 대상 중 ${result.missingBoats.length}척 미확인 · 미조회·실패는 예약 마감이 아닙니다.`:'조회 당시 정보입니다. 최종 잔여석은 공식 페이지에서 확인하세요.';

@@ -19,7 +19,7 @@ test('canonical request identity normalizes aliases, order and duplicates withou
 });
 test('scope history retains original counts on month change while a new session resets only the request status',()=>{
   const s=fixture(),root=document.createElement('div');root.innerHTML=appLayout(0);document.body.append(root);
-  const session={...beginQuerySession(s,'all','success'),counts:{total:3,success:3,failed:0,unqueried:0}};
+  const session={...beginQuerySession(s,'all','success'),counts:{total:3,success:3,failed:0,unlinked:0,unverified:0,restricted:0,unqueried:0}};
   s.month='2026-12';const result=queryMonth(s,{month:s.month,requiredPeople:1,tier:'all',search:'',matchingOnly:true});
   renderQueryFeedback(root,s,result,'all',session,[],[],'live');
   expect(root.querySelector('#query-result-state')?.textContent).toBe('조건 변경 · 새 조회 필요');

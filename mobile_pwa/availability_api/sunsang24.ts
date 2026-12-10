@@ -20,7 +20,7 @@ const statuses:Record<string,string>={ING:'available',OPEN:'available',AVAILABLE
 export function scheduleStatus(code:unknown,label:unknown):string {
   const known=statuses[text(code).toUpperCase()];if(known) return known;
   const value=text(label).replaceAll(' ','');
-  for(const [pattern,status] of [[/예약가능|잔여/,'available'],[/대기/,'waitlist'],[/점검|정비/,'maintenance'],[/기상|악천후/,'weather'],[/취소/,'cancelled'],[/마감|예약불가/,'closed'],[/비활성|운영중단/,'inactive']] as const) if(pattern.test(value)) return status;
+  for(const [pattern,status] of [[/대기/,'waitlist'],[/점검|정비/,'maintenance'],[/기상|악천후/,'weather'],[/취소/,'cancelled'],[/마감|만석|예약불가/,'closed'],[/비활성|운영중단/,'inactive'],[/예약가능|잔여/,'available']] as const) if(pattern.test(value)) return status;
   return 'unknown';
 }
 /** Port of the PC central parser. Unlike its old zero fallback, missing seats stay null. */

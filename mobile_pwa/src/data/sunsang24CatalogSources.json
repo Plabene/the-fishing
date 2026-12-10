@@ -832,12 +832,66 @@
       "portByShip": {}
     },
     {
+      "host": "skyho.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://skyho.sunsang24.com/ship/schedule_fleet/202707",
+      "portByShip": {}
+    },
+    {
+      "host": "cityfishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://cityfishing.sunsang24.com/ship/schedule_fleet/202707",
+      "portByShip": {}
+    },
+    {
       "host": "kingkong.sunsang24.com",
       "sea": "남해권",
       "province": "전라남도",
       "local": "고흥",
       "locationToken": "고흥",
       "regionEvidenceUrl": "https://kingkong.sunsang24.com/ship/schedule_fleet",
+      "portByShip": {}
+    },
+    {
+      "host": "kfishing.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://kfishing.sunsang24.com/ship/schedule_fleet/202707",
+      "portByShip": {}
+    },
+    {
+      "host": "mancool.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://mancool.sunsang24.com/ship/schedule_fleet/202707",
+      "portByShip": {}
+    },
+    {
+      "host": "topclass.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://topclass.sunsang24.com/ship/schedule_fleet/202707",
+      "portByShip": {}
+    },
+    {
+      "host": "newgiant.sunsang24.com",
+      "sea": "남해권",
+      "province": "전라남도",
+      "local": "여수",
+      "locationToken": "여수시",
+      "regionEvidenceUrl": "https://newgiant.sunsang24.com/ship/schedule_fleet",
       "portByShip": {}
     }
   ]

@@ -8,7 +8,9 @@ export const SUNSANG_PUBLIC_ROUTES=new Map(data.routes.map(route=>[route.host,{.
 const reviewedHosts=new Set(sources.sources.map(s=>s.host));
 // Weekly identity refresh must also refresh the booking connection. Never infer a host from a name.
 for(const boat of catalog.boats) {
-  if(!('sourceUrl' in boat) || !('calendarObserved' in boat) || boat.calendarObserved!==true || !boat.sourceUrl) continue;
+  // A verified directory entry can be queried before it publishes its first
+  // card. The monthly response must still confirm this exact ship ID.
+  if(!('sourceUrl' in boat) || !boat.sourceUrl) continue;
   const match=/^https:\/\/([a-z0-9-]+\.sunsang24\.com)\/ship\/schedule_fleet$/.exec(boat.sourceUrl);
   if(!match || !reviewedHosts.has(match[1]) || !/^[1-9]\d{0,9}$/.test(boat.shipId)) continue;
   // Keep an already verified canonical host when the same fleet appears on sibling homepages.

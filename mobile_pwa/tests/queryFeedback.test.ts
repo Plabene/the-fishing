@@ -50,7 +50,7 @@ test('request counts do not count duplicate rows or unrelated IDs and differ fro
   const {root,state,result,get}=fixture();const success:LiveRow={boat:state.boats[0],result:{status:'ALLOWED_READABLE',message:'fixture',events:[],observedAt:new Date().toISOString(),fresh:true,cached:false}};
   const failed:LiveRow={boat:state.boats[1],result:{status:'HTTP_ERROR',events:[],message:'fixture',stop:false}};
   const rows=[success,success,failed,{...failed,boat:{...failed.boat,uid:'unrelated'}}];
-  expect(requestCounts(state.boats,rows)).toEqual({total:3,success:1,failed:1,unqueried:1});
+  expect(requestCounts(state.boats,rows)).toEqual({total:3,success:1,failed:1,unlinked:0,unverified:0,restricted:0,unqueried:1});
   state.selectedUids=['1'];const session:QuerySession={scope:queryScopeFingerprint(state),month:state.month,outcome:'partial'};
   renderQueryFeedback(root,state,result(),'all',session,state.boats,rows,'live');
   expect(get('query-result-scope').textContent).toContain('현재 대상 1척');expect(get('query-result-counts').textContent).toContain('마지막 요청 대상 3척 · 확인 1척 · 실패/미지원 1척 · 미조회 1척');
@@ -70,6 +70,6 @@ test('offline, expired observation, successful empty and failure do not imply fu
 
  test('storage errors retain actual response counts while live seats remain unavailable',()=>{
   const {root,state,result,get}=fixture();state.events=[];
-  renderQueryFeedback(root,state,result(),'all',{scope:queryScopeFingerprint(state),month:state.month,outcome:'error',issue:'storage',message:'기기에 반영하지 못했습니다.',counts:{total:3,success:2,failed:1,unqueried:0}},state.boats,[],'live');
+  renderQueryFeedback(root,state,result(),'all',{scope:queryScopeFingerprint(state),month:state.month,outcome:'error',issue:'storage',message:'기기에 반영하지 못했습니다.',counts:{total:3,success:2,failed:1,unlinked:0,unverified:0,restricted:0,unqueried:0}},state.boats,[],'live');
   expect(get('query-result-state').textContent).toBe('실패');expect(get('query-result-counts').textContent).toContain('확인 2척 · 실패/미지원 1척 · 미조회 0척');expect(get('query-result-note').textContent).toBe('기기에 반영하지 못했습니다.');expect(get('last-observed').textContent).toContain('확인된 자료 없음');
 });

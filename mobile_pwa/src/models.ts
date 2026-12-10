@@ -26,6 +26,7 @@ export interface AppState {
   monthlyArchiveVersion?: string; monthChecks?: MonthCheck[];
   // Legacy arrays describe one exact set. Versioned options describe independently selected exact sets.
   selectedSpecies?: SpeciesSelection; excludedSpeciesKeys?: string[];
+  sunsangExactSpecies?:boolean;
   selectedTiers?: Filter;
   tideDays?: TideDay[];
   selectedRegion?:RegionFilter;

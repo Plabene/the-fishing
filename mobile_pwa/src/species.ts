@@ -71,6 +71,13 @@ export function matchesSpecies(key:string,selected:SpeciesSelection='all'):boole
   if(selection==='all') return true;
   return selection.includes(speciesKey(key));
 }
+/** Search by a declared target fish while keeping the original combination intact. */
+export function matchesIncludedSpecies(key:string,selected:SpeciesSelection='all'):boolean {
+  const selection=speciesOptions(selected);
+  if(selection==='all') return true;
+  const normalized=speciesKey(key),fish=normalized.split('+');
+  return selection.some(option=>option.includes('+')?option===normalized:fish.includes(option));
+}
 // Existing PC palette assignments for the common species; unknown remains gray.
 const colors:Record<string,string>={unknown:'#E8E8E8',갑오징어:'#ECDEDD','갑오징어+문어':'#E2F1F1',광어:'#FFE0E6',백조기:'#ECDEDC',우럭:'#D9E6E2',주꾸미:'#E5D7D3',[MIXED_SPECIES]:'#F0E3FF','광어+우럭':'#E2F4DC',문어:'#DCEEFF',참돔:'#E6D8DB',열기:'#DADBEB',농어:'#E8DCE9'};
 export function speciesColor(value:string):string {

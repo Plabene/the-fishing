@@ -26,3 +26,11 @@ test('partially collected closed results do not claim the entire fleet is full',
   const s=state();s.boats.push({uid:'2',name:'미조회호',port:'',url:''});s.selectedUids.push('2');s.events=[event({remaining:0})];
   expect(status(s).label).toBe('일부 마감');
 });
+
+test('unlinked and unverified Sunsang24 boats do not label a date as a failed request',()=>{
+  const s=state();s.selectedTiers='sunsang-fleet';
+  for(const code of ['unsupported_source','unverified','permission_denied','http_500']) {
+    s.failures=[{uid:'1',month:s.month,status:'UNKNOWN',code,observedAt:new Date().toISOString()}];
+    expect(status(s).label).toBe(code==='http_500'?'조회 실패':'정보 미확인');
+  }
+});

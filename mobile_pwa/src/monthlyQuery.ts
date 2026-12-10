@@ -1,9 +1,9 @@
 import { type AppState, type Filter, type Observation, type SpeciesSelection } from './models';
 import { eligibleBoats } from './tierQuery';
 import { eventStatus } from './availabilityStore';
-import { eventSpecies, matchesSpecies, speciesFilterKey, speciesLabel } from './species';
+import { eventSpecies, matchesIncludedSpecies, matchesSpecies, speciesFilterKey, speciesLabel } from './species';
 
-export interface MonthQuery { month:string; requiredPeople:number; tier:Filter; search:string; matchingOnly:boolean; species?:SpeciesSelection; excludedSpeciesKeys?:string[] }
+export interface MonthQuery { month:string; requiredPeople:number; tier:Filter; search:string; matchingOnly:boolean; species?:SpeciesSelection; excludedSpeciesKeys?:string[]; includeSpecies?:boolean }
 export function validateQuery(query:MonthQuery):void {
   if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(query.month)) throw new Error('조회할 연월을 선택하세요.');
   if (!Number.isInteger(query.requiredPeople) || query.requiredPeople<1 || query.requiredPeople>100) throw new Error('인원은 1~100명으로 입력하세요.');
@@ -30,7 +30,9 @@ export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
   for(const e of raw) if(!query.matchingOnly || meetsPeople(e)) {const key=eventSpecies(e);speciesCounts.set(key,(speciesCounts.get(key) || 0)+1);}
   const excluded=new Set((query.excludedSpeciesKeys ?? state.excludedSpeciesKeys ?? []).map(speciesFilterKey).filter(key=>key!==null));
   const species=query.species ?? state.selectedSpecies ?? 'all';
-  const all=raw.filter(e=>{const key=eventSpecies(e);return !excluded.has(key) && matchesSpecies(key,species);});
+  const includeSpecies=query.includeSpecies ?? (query.tier==='sunsang-fleet' && !state.sunsangExactSpecies);
+  const matchSpecies=includeSpecies?matchesIncludedSpecies:matchesSpecies;
+  const all=raw.filter(e=>{const key=eventSpecies(e);return !excluded.has(key) && matchSpecies(key,species);});
   const matches=all.filter(meetsPeople), events=query.matchingOnly ? matches : all;
   const days=[...new Set(events.map(e=>e.date))];
   const checked=new Set((state.monthChecks || []).filter(c=>c.month===query.month && c.requiredPeople<=query.requiredPeople && ids.has(c.uid)).map(c=>c.uid));
