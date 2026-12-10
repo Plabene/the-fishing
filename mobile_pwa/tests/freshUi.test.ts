@@ -26,10 +26,12 @@ test('new queries clear old seats, display 4 to 0 changes, and do not show old a
   expect(el('#summary').textContent).toContain('0개 출조');resolve(Response.json(payload(4)));await settle();
   el('.calendar-day[aria-label^="2026-10-22"]').click();expect(el('#day-view').textContent).toContain('조회 당시 잔여 4석');
   expect((el('#query-bar') as HTMLProgressElement).value).toBe(1);expect(el('#query-phase').textContent).toBe('조회 완료');
-  (el('#matching-only') as HTMLInputElement).click();
   submit();await vi.waitFor(()=>expect(request).toHaveBeenCalledTimes(2));
   expect(el('#summary').textContent).toContain('0개 출조');expect(el('#day-view').textContent).not.toContain('잔여 4석');
   resolve(Response.json(payload(0)));await settle();el('.calendar-day[aria-label^="2026-10-22"]').click();
+  expect(el('[data-date="2026-10-22"]').querySelector('.calendar-boat')).toBeNull();
+  expect(el('#day-view [data-booking-group=unavailable] button[disabled]').textContent).toBe('예약 불가');
+  expect(el('#day-view').textContent).toContain('예약 가능한 선박이 없습니다.');
   expect(el('#day-view').textContent).toContain('조회 당시 잔여 0석');expect(el('#day-view').textContent).not.toContain('잔여 4석');
   submit();await vi.waitFor(()=>expect(request).toHaveBeenCalledTimes(3));
   resolve(Response.json({status:'HTTP_ERROR',httpStatus:500,events:[],message:'원본 응답 실패',stop:false}));await settle();

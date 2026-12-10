@@ -23,7 +23,7 @@ export function renderCalendar(target: HTMLElement, state: AppState, tier: Filte
   target.replaceChildren();
   const tide=regionalTideMonth(state,tier);
   const query=result ?? queryMonth(state,{month:state.month,requiredPeople:state.requiredPeople,tier,search,matchingOnly});
-  const events = query.events;
+  const events = query.events.filter(event=>query.statuses.get(event)==='AVAILABLE');
   const byDay=new Map<string,typeof events>(),boats=new Map(state.boats.map(b=>[b.uid,b]));
   for(const event of events) {const day=byDay.get(event.date) || [];day.push(event);byDay.set(event.date,day);}
   for (const weekday of ['일', '월', '화', '수', '목', '금', '토']) {
@@ -33,7 +33,7 @@ export function renderCalendar(target: HTMLElement, state: AppState, tier: Filte
     if (!day) { const gap = document.createElement('span'); gap.className = 'calendar-gap'; target.append(gap); continue; }
     const records = byDay.get(day) || [];
     const button = document.createElement('button'); button.className = 'calendar-day'; button.type = 'button';button.dataset.date=day;
-    button.setAttribute('aria-label', `${day} · 일정 ${records.length}건`); button.setAttribute('aria-pressed', String(day === selectedDay));
+    button.setAttribute('aria-label', `${day} · 예약 가능 일정 ${records.length}건`); button.setAttribute('aria-pressed', String(day === selectedDay));
     const num = document.createElement('span'); num.textContent = String(Number(day.slice(8))); button.append(num);
     addTideToCell(button,day,tide);
     const status=calendarStatus(state,query,day);button.dataset.availability=status.kind;

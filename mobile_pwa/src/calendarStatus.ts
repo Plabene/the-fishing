@@ -1,14 +1,14 @@
 import type {AppState} from './models';
-import {eventStatus,FRESH_MS} from './availabilityStore';
+import {FRESH_MS} from './availabilityStore';
 import type {queryMonth} from './monthlyQuery';
 import {isRequestFailure} from './queryFeedback';
 export function calendarStatus(state:AppState,result:ReturnType<typeof queryMonth>,date:string) {
-  const rows=result.all.filter(e=>e.date===date),available=rows.filter(e=>eventStatus(e,state)==='AVAILABLE');
+  const rows=result.all.filter(e=>e.date===date),available=rows.filter(e=>result.statuses.get(e)==='AVAILABLE');
   const ships=new Set(available.map(e=>e.uid)).size;
   if(ships) return {kind:'available',label:`${ships}척 가능`,ships};
   if(rows.some(e=>e.source==='fixture')) return {kind:'demo',label:`예시 ${new Set(rows.map(e=>e.uid)).size}척`,ships:0};
-  if(rows.some(e=>eventStatus(e,state)==='STALE')) return {kind:'stale',label:'이전 자료',ships:0};
-  if(rows.some(e=>['UNKNOWN','UNVERIFIED','BLOCKED'].includes(eventStatus(e,state)))) return {kind:'unknown',label:'정보 미확인',ships:0};
+  if(rows.some(e=>result.statuses.get(e)==='STALE')) return {kind:'stale',label:'이전 자료',ships:0};
+  if(rows.some(e=>['UNKNOWN','UNVERIFIED','BLOCKED'].some(status=>status===result.statuses.get(e)))) return {kind:'unknown',label:'정보 미확인',ships:0};
   if(rows.length) return {kind:'unavailable',label:rows.every(e=>e.remaining===0 || e.reservationStatus==='closed')?(result.missingBoats.length?'일부 마감':'예약 마감'):'조건 충족 0척',ships:0};
   const ids=new Set(result.boats.map(b=>b.uid));
   if(state.events.some(e=>e.date===date && ids.has(e.uid))) return {kind:'filtered',label:'조건 불일치',ships:0};

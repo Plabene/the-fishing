@@ -70,7 +70,7 @@ test('status, provider and small secondary text palettes meet AA contrast withou
   for(const cls of ['timestamp','muted','quiet-danger']) {const span=document.createElement(cls==='quiet-danger'?'button':'span');span.className=cls;main.append(span);expect(contrast(getComputedStyle(span).color,'rgb(245,247,246)'),cls).toBeGreaterThanOrEqual(4.5);}
 });
 test.each([
-  [{remaining:0},'확인된 인원 미달','0석'],
+  [{remaining:0},'매진 · 0석','0석'],
   [{remaining:null},'확인 불가','미확인'],
   [{source:'imported'},'이전 자료','7석'],
   [{verified:false},'미검증','7석'],

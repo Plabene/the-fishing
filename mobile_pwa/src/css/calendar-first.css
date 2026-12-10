@@ -142,7 +142,7 @@ main .tier-tabs button { min-width:0; padding:5px 2px; }
 .about { margin:8px 0; padding:8px 10px; }
 .empty { padding:12px 0; }
 .monthly-result { padding:9px 4px; gap:8px; }
-.monthly-result h3 { font-size:16px; margin:3px 0; }
+.monthly-result h4 { font-size:16px; margin:3px 0; }
 .monthly-result p { font-size:12px; }
 .monthly-result .source-link { min-height:32px; display:inline-flex; align-items:center; }
 .month-date-heading { margin-top:8px; }
@@ -191,7 +191,7 @@ footer { padding:12px 16px; gap:8px; flex-wrap:wrap; font-size:11px; }
   main .region-controls select, main .fleet-tools input, main .search-label input, main .boat-form input { font-size:16px; }
   .api-settings label { min-width:0; flex-basis:100%; }
   .platform-results { grid-template-columns:minmax(0,1fr); }
-  .monthly-result h3 { font-size:15px; }
+  .monthly-result h4 { font-size:15px; }
   .monthly-result .source-link { min-height:36px; }
 }
 @media(pointer:coarse) {

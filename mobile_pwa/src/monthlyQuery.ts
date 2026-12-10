@@ -1,16 +1,16 @@
-import { type AppState, type Filter, type Observation, type SpeciesSelection } from './models';
+import { type AppState, type Filter, type DisplayStatus, type Observation, type SpeciesSelection } from './models';
 import { eligibleBoats } from './tierQuery';
 import { eventStatus } from './availabilityStore';
 import { eventSpecies, includedSpecies, matchesIncludedSpecies, matchesSpecies, speciesFilterKey, speciesLabel } from './species';
 
-export interface MonthQuery { month:string; requiredPeople:number; tier:Filter; search:string; matchingOnly:boolean; species?:SpeciesSelection; excludedSpeciesKeys?:string[]; includeSpecies?:boolean }
+export interface MonthQuery { month:string; requiredPeople:number; tier:Filter; search:string; matchingOnly:boolean; species?:SpeciesSelection; excludedSpeciesKeys?:string[]; includeSpecies?:boolean; historical?:boolean }
 export function validateQuery(query:MonthQuery):void {
   if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(query.month)) throw new Error('조회할 연월을 선택하세요.');
   if (!Number.isInteger(query.requiredPeople) || query.requiredPeople<1 || query.requiredPeople>100) throw new Error('인원은 1~100명으로 입력하세요.');
 }
 export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
   validateQuery(query);
-  const context={...state,month:query.month,requiredPeople:query.requiredPeople};
+  const context={...state,month:query.month,requiredPeople:query.matchingOnly?query.requiredPeople:1};
   const boats=eligibleBoats(state,query.tier);
   const ids=new Set(boats.map(b=>b.uid)), order=new Map(boats.map((b,i)=>[b.uid,i]));
   const boatById=new Map(boats.map(b=>[b.uid,b]));
@@ -20,9 +20,18 @@ export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
     const b=boatById.get(e.uid);
     return !search || `${b?.name} ${b?.port} ${e.trip} ${speciesLabel(eventSpecies(e))}`.toLocaleLowerCase().includes(search);
   }).sort((a,b)=>a.date.localeCompare(b.date) || order.get(a.uid)!-order.get(b.uid)! || a.departure.localeCompare(b.departure) || a.trip.localeCompare(b.trip));
+  const statuses=new Map<Observation,DisplayStatus>();
+  for(const event of raw) {
+    const status=eventStatus(event,context,now);
+    const historical=query.historical && (status==='AVAILABLE' || status==='FULL' || status==='UNAVAILABLE');
+    statuses.set(event,historical?'STALE':status);
+  }
   const meetsPeople=(e:Observation) => {
-    const status=eventStatus(e,context,now);
-    return (!e.reservationStatus || e.reservationStatus==='available') && (e.verified || e.source==='fixture') && status!=='BLOCKED' && status!=='UNKNOWN' && status!=='UNVERIFIED' && e.remaining!==null && e.remaining>=query.requiredPeople;
+    const status=statuses.get(e);
+    if(status==='AVAILABLE') return true;
+    // The saved and demo views can still search recorded seat counts.
+    return (status==='STALE' || status==='DEMO') && (!e.reservationStatus || e.reservationStatus==='available')
+      && e.remaining!==null && e.remaining>=query.requiredPeople;
   };
   const speciesCounts=new Map<string,number>();
   const rawSpeciesCounts=new Map<string,number>();
@@ -49,6 +58,6 @@ export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
   const dates=sourceRaw.flatMap(e=>e.observedAt ? [e.observedAt] : []);
   dates.push(...(state.monthChecks || []).filter(c=>c.month===query.month && ids.has(c.uid)).map(c=>c.observedAt));
   dates.sort((a,b)=>Date.parse(b)-Date.parse(a));
-  return {events,all,matches,days,boats,speciesCounts,rawSpeciesCounts,includedCounts,checkedCount:checked.size,missingBoats:boats.filter(b=>!checked.has(b.uid)),failures,latest:dates[0] || null,
-    liveCount:events.filter(e=>eventStatus(e,context,now)==='AVAILABLE').length};
+  return {events,all,matches,statuses,days,boats,speciesCounts,rawSpeciesCounts,includedCounts,checkedCount:checked.size,missingBoats:boats.filter(b=>!checked.has(b.uid)),failures,latest:dates[0] || null,
+    liveCount:events.filter(e=>statuses.get(e)==='AVAILABLE').length};
 }

@@ -104,3 +104,24 @@ test('regional tides load December and future months without changing reservatio
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.screenshot({path:testInfo.outputPath('regional-tides.png'),fullPage:true});
 });
+
+test('booking groups and calendar stay synchronized after a fresh query',async({page})=>{
+  const query=page.locator('#query-submit');
+  await query.click();await expect(page.locator('#query-result-state')).toHaveText('완료');
+  const date=await page.locator('#month').inputValue()+'-06',cell=page.locator('[data-date="'+date+'"]');
+  await expect(cell).toContainText('4척 가능');
+  await page.locator('#fixture-scenario').selectOption('booking-status');
+  await query.click();await expect(page.locator('#query-result-state')).toHaveText('완료');
+  await expect(cell.locator('.calendar-boat-name')).toHaveText(['반응형 시험 2호']);
+  await cell.click();
+  for(const selector of ['#day-view','#month-results']) {
+    if(selector==='#month-results') await page.locator('#view-list').click();
+    const view=page.locator(selector),groups=view.locator('.booking-group-title');
+    await expect(groups).toHaveText(['예약 가능 · 1척','예약 불가 · 2척','예약 여부 확인 불가 · 1척']);
+    await expect(view.locator('[data-booking-group=unavailable] .booking-disabled')).toHaveCount(2);
+    for(const button of await view.locator('.booking-disabled').all()) await expect(button).toBeDisabled();
+    await expect(view.locator('[data-booking-group=unavailable]')).toContainText('운항 취소');
+    await expect(view.locator('[data-booking-group=available] a')).toContainText('예약 페이지');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+});

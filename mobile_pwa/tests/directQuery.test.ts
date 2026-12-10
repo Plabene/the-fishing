@@ -9,6 +9,7 @@ import { discoverCalendar, parseCalendar, calendarEndpoint } from '../src/provid
 import { collectMonth, applyLiveResults } from '../src/liveQuery';
 import { emptyState, type Boat } from '../src/models';
 import { eventStatus } from '../src/availabilityStore';
+import {validateApiResult} from '../src/providers/thefishingApi';
 import { importData } from '../src/importLegacy';
 import type { ProviderResult } from '../src/provider';
 const boat:Boat={uid:'6130',name:'검증 선박',port:'무창포항',url:'https://thefishing.kr/reservation/list.php?uid=6130'};
@@ -48,7 +49,8 @@ test('wrong month, wrong boat, malformed document and ambiguous empty calendars 
   await expect(parseCalendar('<html>Unexpected response</html>',boat,'2026-09','')).rejects.toThrow();
   await expect(parseCalendar(fixture('closed'),boat,'2026-09','')).rejects.toThrow();
   const closed=`<div class="re_mon"><a class="on" onclick="type1_ajax('202609')">9월</a></div>${fixture('closed')}`;
-  expect(await parseCalendar(closed,boat,'2026-09',new Date().toISOString())).toEqual([]);
+  const [closedDay]=await parseCalendar(closed,boat,'2026-09',new Date().toISOString());
+  expect(closedDay).toMatchObject({date:'2026-09-11',remaining:null,reservationStatus:'closed',reservationStatusLabel:'예약완료',trip:'출조 정보 미표시'});
 });
 test.each(['https://evil.test/reservation/list.view.view.1.ajax.new.php','https://thefishing.kr/member/popup.new.php','https://thefishing.kr/reservation/list.view.view.1.ajax.new.php?token=x','https://u:p@thefishing.kr/reservation/list.view.view.1.ajax.php'])('rejects non-calendar endpoint %s',url=>expect(()=>calendarEndpoint(url)).toThrow());
 test('mismatched detail metadata never triggers POST and external boats never trigger requests',async()=>{
@@ -93,4 +95,24 @@ test('partial batch updates only successful boats, preserves failed/unattempted 
 test('a manually imported backup cannot forge a fresh direct observation',()=>{
   const state=emptyState();state.events=[{id:'forged',uid:boat.uid,date:'2026-09-09',trip:'',port:'',departure:'',remaining:99,verified:true,source:'direct',observedAt:new Date().toISOString()}];
   const imported=importData(state).state;expect(imported.events[0].source).toBe('imported');expect(eventStatus(imported.events[0],imported)).toBe('STALE');
+});
+
+
+test('explicit closed and cancelled status reaches the browser without a guessed seat count',async()=>{
+  const observedAt=new Date().toISOString();
+  const closed=multiProduct.replace('예약하기','대기하기').replace('남은인원 <span class="num">7</span>명','예약마감');
+  const cancelled=multiProduct.replace('남은인원 <span class="num">7</span>명','<span class="m_fis">운항 취소</span>');
+  const open=await parseCalendar(multiProduct,boat,'2026-09',observedAt);
+  const missing=validateApiResult({status:'ALLOWED_READABLE',observedAt,events:[{...open[0],remaining:undefined}]},boat,'2026-09').events[0];
+  expect(missing.remaining).toBeNull();
+  expect(eventStatus(missing,emptyState())).toBe('UNKNOWN');
+  for(const [html,status] of [[closed,'closed'],[cancelled,'cancelled']] as const) {
+    const events=await parseCalendar(html,boat,'2026-09',observedAt);
+    const reply=validateApiResult({status:'ALLOWED_READABLE',observedAt,events,fresh:true},boat,'2026-09');
+    expect(reply.events).toHaveLength(2);
+    for(const event of reply.events) {
+      expect(event).toMatchObject({reservationStatus:status,remaining:null});
+      expect(eventStatus(event,emptyState())).toBe('UNAVAILABLE');
+    }
+  }
 });

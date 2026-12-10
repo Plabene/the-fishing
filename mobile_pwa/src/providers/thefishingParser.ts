@@ -33,6 +33,17 @@ function remaining(value:string):number|null {
   for(const p of patterns) { const m=value.match(p); if(m) {const n=Number(m[1]);return n<=10000 ? n : null;} }
   return null;
 }
+function unavailable(value:string) {
+  const label=value.replace(/\s+/g,'').replace(/[.!。]+$/,'');
+  if(/^(?:출조|운항|출항)취소$/.test(label)) return {reservationStatus:'cancelled',reservationStatusLabel:label};
+  if(/^(?:예약완료|예약마감|마감|매진|만석|예약불가)$/.test(label)) return {reservationStatus:'closed',reservationStatusLabel:label};
+  if(label==='대기하기' || label==='예약대기') return {reservationStatus:'waitlist',reservationStatusLabel:'예약대기'};
+}
+function unavailableIn(scope:Element) {
+  for(const marker of scope.querySelectorAll(':scope > p,.schedule_o > p,.m_fis,.wait_btn > a')) {
+    const status=unavailable(clean(marker.textContent));if(status) return status;
+  }
+}
 function departure(value:string):string {
   const m=value.match(/(?:출항시간|출항|출발)\s*[:：]?\s*(?:(오전|오후)\s*)?(\d{1,2})\s*[:시]\s*(\d{1,2})?\s*분?/);
   if(!m) return ''; let h=Number(m[2]), minute=Number(m[3] || 0);
@@ -48,7 +59,7 @@ export async function parseCalendar(html:string,boat:Boat,month:string,observedA
   const markers=[...doc.querySelectorAll('.re_mon .on,[data-month]')].map(n=>`${n.getAttribute('onclick') || ''} ${n.getAttribute('data-month') || ''}`);
   if(markers.length && !markers.some(v=>v.includes(compact) || v.includes(month))) throw new Error('응답의 월이 요청한 월과 다릅니다.');
   let monthEvidence=markers.some(v=>v.includes(compact) || v.includes(month));
-  const candidates=new Map<string,{date:string;action:string;scope:Element}>();
+  const candidates=new Map<string,{date:string;action:string;scope:Element;actionLabel:string}>();
   let datedActions=0;
   for(const anchor of doc.querySelectorAll('a')) {
     const onclick=anchor.getAttribute('onclick') || '', href=anchor.getAttribute('href') || '';
@@ -61,15 +72,16 @@ export async function parseCalendar(html:string,boat:Boat,month:string,observedA
     if(url.searchParams.get('PA_N_UID')!==boat.uid) throw new Error('달력 상품의 선박 UID가 요청과 다릅니다.');
     const date=dateOnly(`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`); if(!date || !date.startsWith(month+'-')) continue;
     monthEvidence=true;
+    const actionLabel=clean(anchor.textContent);
     const key=`${date}:${url.href}`,previous=candidates.get(key);
-    if(!previous || scope.querySelectorAll('.schedule2 li').length>previous.scope.querySelectorAll('.schedule2 li').length) candidates.set(key,{date,action:url.href,scope});
+    if(!previous || scope.querySelectorAll('.schedule2 li').length>previous.scope.querySelectorAll('.schedule2 li').length) candidates.set(key,{date,action:url.href,scope,actionLabel});
   }
   if(!monthEvidence || (datedActions>0 && !candidates.size) || !doc.querySelector('table,.re_status,.dayline')) throw new Error('요청한 월의 달력 응답인지 확인할 수 없습니다.');
-  const events:Observation[]=[], seen=new Set<string>();
-  for(const {date,action,scope} of candidates.values()) {
+  const events:Observation[]=[], seen=new Set<string>(),byDate=new Set<string>();
+  for(const {date,action,scope,actionLabel} of candidates.values()) {
     const value=clean(scope.textContent);
-    if(/예약완료|예약불가|마감|출조취소|운항취소|대기하기/.test(value)) continue;
-    const seats=remaining(value), options=[...scope.querySelectorAll('.schedule2 li')];
+    const booking=unavailableIn(scope) ?? unavailable(actionLabel) ?? unavailable(value);
+    const seats=booking?null:remaining(value), options=[...scope.querySelectorAll('.schedule2 li')];
     for(const option of options.length ? options : [scope]) {
       const optionText=clean(option.textContent), clone=option.cloneNode(true) as Element;
       const amounts=[...new Set([...optionText.matchAll(/(?:\d{1,3}(?:,\d{3})+|\d+)\s*원|\d{1,3}(?:,\d{3})+/g)].map(m=>Number(m[0].replace(/[^0-9]/g,''))).filter(n=>n<=100000000))];
@@ -77,11 +89,27 @@ export async function parseCalendar(html:string,boat:Boat,month:string,observedA
       // PC parser retains product link text; removing all anchors can erase the trip name.
       clone.querySelectorAll('.fc_g,.ico_d,.price,[class*="price"],.re_btn2,.schedule').forEach(n=>n.remove());
       if(!options.length) clone.querySelectorAll('a,p').forEach(n=>n.remove());
-      const trip=text(clean(clone.textContent).replace(/(?:대인|소인|대|소)?\s*\d{1,3}(?:,\d{3})+\s*원?/g,'').replace(/남은\s*인원\s*\d+\s*명/g,'')) || '기본 출조';
+      const trip=text(clean(clone.textContent).replace(/(?:대인|소인|대|소)?\s*\d{1,3}(?:,\d{3})+\s*원?/g,'').replace(/남은\s*인원\s*\d+\s*명/g,'')) || (booking?'출조 정보 미표시':'기본 출조');
       const time=departure(optionText)||departure(value), key=JSON.stringify([boat.uid,date,action,trip,price,time]);
-      if(seen.has(key)) continue; seen.add(key);
-      events.push({id:`direct-${await identity(key)}`,uid:boat.uid,date,trip,speciesKey:speciesKey(trip),species:speciesLabel(trip),port:boat.port,departure:time,remaining:seats,price,verified:true,observedAt,source:'direct'});
+      if(seen.has(key)) continue; seen.add(key);byDate.add(date);
+      events.push({id:`direct-${await identity(key)}`,uid:boat.uid,date,trip,speciesKey:speciesKey(trip),species:speciesLabel(trip),port:boat.port,departure:time,remaining:seats,price,verified:true,observedAt,source:'direct',reservationStatus:actionLabel.replace(/\s+/g,'')==='예약하기'?'available':'unknown',...booking});
     }
+  }
+  // A sold-out day can have no dated booking link. Only use the public calendar's
+  // day-number and explicit status markers on an identified month.
+  for(const marker of doc.querySelectorAll('.dayline .day,.mre_mon_table th > div')) {
+    if(marker.closest('.adjacent,[aria-disabled=true]')) continue;
+    const day=clean(marker.textContent);
+    if(!/^\d{1,2}$/.test(day)) continue;
+    const date=dateOnly(month+'-'+day.padStart(2,'0'));
+    const dayCell=marker.closest('.dayline')?marker.closest('td'):marker.closest('tr');
+    if(!date || byDate.has(date) || !dayCell) continue;
+    const scope=dayCell.querySelector('.re_status') || dayCell;
+    const booking=unavailableIn(scope);
+    if(!booking) continue;
+    byDate.add(date);
+    events.push({id:`direct-${await identity(JSON.stringify([boat.uid,date,'explicit-status']))}`,uid:boat.uid,date,trip:'출조 정보 미표시',
+      port:boat.port,departure:'',remaining:null,price:null,verified:true,observedAt,source:'direct',...booking});
   }
   return events;
 }

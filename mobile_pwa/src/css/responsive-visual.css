@@ -66,7 +66,7 @@ main button.quiet-danger { color:#804d3e; }
 .calendar-boat-species { font-size:10px; }
 .calendar-overflow { font-size:10px; line-height:1.35; }
 .event-card { padding:7px 8px; gap:3px; }
-.event-card h4, .monthly-result h3 { white-space:normal; overflow:visible; overflow-wrap:anywhere; }
+.event-card h4, .monthly-result h4 { white-space:normal; overflow:visible; overflow-wrap:anywhere; }
 .event-heading { gap:3px 8px; }
 .event-details { gap:1px; }
 .event-footer, .monthly-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:3px 6px; min-width:0; }
@@ -112,3 +112,16 @@ main button.quiet-danger { color:#804d3e; }
   .query-controls .people-label { font-size:12px; }
 }
 @media(pointer:coarse) { :root { --control-height:44px; } .query-recovery a, .event-card .source-link, .monthly-footer .source-link { min-height:44px; } }
+
+.booking-group { min-width:0; margin-block:6px 10px; }
+.booking-group-title {
+  margin:0 0 4px; padding:5px 8px; border-radius:var(--control-radius);
+  background:#edf0f0; color:#394844; font-size:13px;
+}
+.booking-group[data-booking-group=available] .booking-group-title { background:#dcefe5; color:#175344; }
+.booking-group[data-booking-group=available] :is(.event-card,.monthly-result) { border-inline-start:3px solid #3b8068; }
+.booking-group[data-booking-group=unavailable] :is(.event-card,.monthly-result) { background:#f0f2f2; }
+.booking-group[data-booking-group=unavailable] :is(.status-full,.status-unavailable) { background:#e0e5e5; color:#3b4747; }
+.booking-group .result-tier { margin:5px 0 2px; }
+.booking-empty { margin:4px 0 8px; color:var(--muted); font-size:12px; }
+.booking-disabled:disabled { min-height:32px; padding:3px 7px; border-color:#bcc6c6; background:#e4e8e8; color:#424b4b; opacity:1; }

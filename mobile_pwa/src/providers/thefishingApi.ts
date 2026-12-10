@@ -51,16 +51,20 @@ export function validateApiResult(value:unknown,boat:Boat,month:string):Provider
     const sunsang=boatPlatform(boat)==='sunsang24';
     if(row.uid!==boat.uid || !date?.startsWith(month+'-') || row.observedAt!==observedAt || typeof row.id!=='string' || !(sunsang ? /^sunsang24-(?:schedule-\d{1,20}|derived-[a-f0-9]{24})$/:/^direct-[a-f0-9]{24}$/).test(row.id) || seen.has(row.id)) throw new Error('선박·월·상품 정보가 요청과 일치하지 않습니다.');
     seen.add(row.id);
-    const count=row.remaining;
+    const count=row.remaining ?? null;
     if(count!==null && (!Number.isInteger(count) || Number(count)<0 || Number(count)>10000)) throw new Error('잔여석을 확인할 수 없습니다.');
     if(row.price!==null && row.price!==undefined && (!Number.isInteger(row.price) || Number(row.price)<0 || Number(row.price)>100000000)) throw new Error('요금을 확인할 수 없습니다.');
     const departure=typeof row.departure==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.departure) ? row.departure:'';
     const trip=text(row.trip), species=eventSpecies({trip,speciesKey:text(row.speciesKey),species:text(row.species)});
     const event:Observation={id:row.id,uid:boat.uid,date,trip,speciesKey:species,species:speciesLabel(species),port:boat.port,departure,remaining:count as number|null,price:row.price==null ? null:Number(row.price),observedAt,verified:true,source:'api'};
-    if(sunsang) {
+    if(sunsang && typeof row.verified!=='boolean') throw new Error('선상24 예약 상태를 확인할 수 없습니다.');
+    if(row.verified===false) event.verified=false;
+    if(sunsang || row.reservationStatus!==undefined) {
       const statuses=['available','closed','waitlist','maintenance','cancelled','weather','inactive','unknown'];
-      if(!statuses.includes(String(row.reservationStatus)) || typeof row.verified!=='boolean') throw new Error('선상24 예약 상태를 확인할 수 없습니다.');
-      event.reservationStatus=String(row.reservationStatus);event.reservationStatusLabel=text(row.reservationStatusLabel,80);event.verified=row.verified;
+      event.reservationStatus=statuses.includes(String(row.reservationStatus))?String(row.reservationStatus):'unknown';
+      event.reservationStatusLabel=text(row.reservationStatusLabel,80);
+    }
+    if(sunsang) {
       event.reservationUrl=reservationLink(row.reservationUrl,boat.uid);event.port=text(row.port) || boat.port;
     }
     return event;
