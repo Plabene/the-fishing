@@ -1,3 +1,4 @@
+import {applyLiveResults} from '../src/liveQuery';
 import {expect,test} from 'vitest';
 import {calendarStatus} from '../src/calendarStatus';
 import {queryMonth} from '../src/monthlyQuery';
@@ -33,4 +34,15 @@ test('unlinked and unverified Sunsang24 boats do not label a date as a failed re
     s.failures=[{uid:'1',month:s.month,status:'UNKNOWN',code,observedAt:new Date().toISOString()}];
     expect(status(s).label).toBe(code==='http_500'?'조회 실패':'정보 미확인');
   }
+});
+
+test('a readable HTTP response preserves the reason its vessel identity was unverified',()=>{
+  const s=state();s.selectedTiers='sunsang-fleet';
+  const boat=s.boats[0],base={events:[],message:'',httpStatus:200};
+  const unverified=applyLiveResults(s,s.month,[{boat,result:{...base,status:'UNVERIFIED'}}]);
+  expect(unverified.failures[0].code).toBe('unverified');
+  expect(status(unverified).label).toBe('정보 미확인');
+  const broken=applyLiveResults(s,s.month,[{boat,result:{...base,status:'PARSER_UNSUPPORTED'}}]);
+  expect(broken.failures[0].code).toBe('parser_unsupported');
+  expect(status(broken).label).toBe('조회 실패');
 });

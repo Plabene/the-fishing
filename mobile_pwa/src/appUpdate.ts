@@ -1,4 +1,4 @@
-export const APP_RELEASE='2026.12.10.5';
+export const APP_RELEASE='2026.12.10.6';
 /** Offer an explicit reload, preserving in-progress queries, form edits and local boat settings. */
 export async function watchAppUpdates(container:ServiceWorkerContainer,base:string,onReady:()=>void) {
   let controlled=!!container.controller;

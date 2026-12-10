@@ -80,7 +80,7 @@ function mergeLiveResults(state:AppState,month:string,rows:LiveRow[]):void {
     } else if(result.status!=='CANCELLED') {
       for(const check of state.monthChecks || []) if(check.uid===boat.uid && check.month===month) delete check.source;
       state.failures=state.failures.filter(f=>f.uid!==boat.uid || f.month!==month);
-      state.failures.push({uid:boat.uid,month,observedAt:new Date().toISOString(),status:result.status==='ACCESS_RESTRICTED' || result.status==='AUTH_OR_COOKIE_BLOCKED' ? 'BLOCKED':'UNKNOWN',code:result.httpStatus ? `http_${result.httpStatus}` : result.status.toLowerCase()});
+      state.failures.push({uid:boat.uid,month,observedAt:new Date().toISOString(),status:result.status==='ACCESS_RESTRICTED' || result.status==='AUTH_OR_COOKIE_BLOCKED' ? 'BLOCKED':'UNKNOWN',code:result.httpStatus && (result.status==='HTTP_ERROR' || result.status==='ACCESS_RESTRICTED' || result.status==='AUTH_OR_COOKIE_BLOCKED') ? `http_${result.httpStatus}` : result.status.toLowerCase()});
     }
   }
 }
