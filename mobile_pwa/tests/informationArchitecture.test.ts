@@ -26,7 +26,8 @@ test('one route has labelled scope, results and management; counts and source st
 
 test('query-tier help and persistent tier management are distinct, with recovery and source anchors reachable',()=>{
   const root=mount();
-  expect(root.querySelector('#tier-scope-label')?.textContent).toBe('조회에 포함할 티어');
+  expect(root.querySelector('#tier-scope-label')?.textContent).toBe('조회 범위 선택');
+  expect(root.querySelector('#tier-scope-help')?.textContent).toContain('전체선박은 선상24 보유 목록');
   expect(root.querySelector('#tier-scope-help')?.textContent).toContain('저장된 티어는 달력 아래');
   expect(root.querySelector('#tier-hidden-reasons')?.closest('#fleet-section')).not.toBeNull();
   expect(root.querySelector('#tier-show-all')?.closest('#fleet-section')).not.toBeNull();

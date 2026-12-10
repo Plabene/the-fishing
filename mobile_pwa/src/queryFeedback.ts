@@ -22,8 +22,8 @@ const LABELS:Record<QueryOutcome,string>={loading:'조회 중',success:'완료',
 /** Request identity only: presentation search/species and legacy selection never affect it. */
 export function queryScopeFingerprint(state:AppState,tier:Filter=readTierFilter(state.selectedTiers)):string {
   const region=readRegionFilter(state.selectedRegion);
-  return JSON.stringify([state.month,state.requiredPeople,state.selectedPlatform || 'all',
-    REGION_FIELDS.map(key=>regionValues(region[key]).sort()),TIERS.filter(t=>matchesTier(t,tier)),
+  return JSON.stringify([state.month,state.requiredPeople,tier==='sunsang-fleet'?'sunsang24':state.selectedPlatform || 'all',
+    REGION_FIELDS.map(key=>regionValues(region[key]).sort()),tier==='sunsang-fleet'?tier:TIERS.filter(t=>matchesTier(t,tier)),
     [...new Set(tierQueryBoats(state,tier).map(boat=>JSON.stringify([boatPlatform(boat),boat.uid])))].sort()]);
 }
 export function beginQuerySession(state:AppState,tier:Filter,outcome:QueryOutcome='loading'):QuerySession {
@@ -47,7 +47,8 @@ export function renderQueryFeedback(root:HTMLElement,state:AppState,result:Retur
   const issue=current?.issue==='scope' && !noTargets ? undefined:current?.issue;
   const outcome=current?.issue==='scope' && !noTargets ? undefined:current?.outcome;
   const counts=session?.outcome==='loading'?requestCounts(boats,rows):session?.counts ?? requestCounts(boats,rows);
-  setText(get('query-result-scope'),`${regionSummary(state.selectedRegion)} · ${tierFilterLabel(tier)} · ${PLATFORM_LABELS[state.selectedPlatform || 'all']} · ${state.requiredPeople}명 · 현재 대상 ${result.boats.length}척`);
+  const scope=tier==='sunsang-fleet'?tierFilterLabel(tier):`${tierFilterLabel(tier)} · ${PLATFORM_LABELS[state.selectedPlatform || 'all']}`;
+  setText(get('query-result-scope'),`${regionSummary(state.selectedRegion)} · ${scope} · ${state.requiredPeople}명 · 현재 대상 ${result.boats.length}척`);
   const label=mode==='demo'?'예시 자료':mode==='saved'?'이전 자료 열람':changed?'조건 변경 · 새 조회 필요':noTargets?'조회 대상 없음':outcome?LABELS[outcome]:'조회 전';
   get('query-feedback').dataset.outcome=history?mode:changed?'changed':noTargets?'empty':outcome || 'idle';
   const requested=!!current && !['scope','invalid'].includes(issue || '') && !history;
@@ -57,7 +58,7 @@ export function renderQueryFeedback(root:HTMLElement,state:AppState,result:Retur
   setText(get('query-result-counts'),countText);
   let note=history?'현재 잔여석이 아닙니다. 실시간 모드에서 새로 조회하거나 공식 페이지를 확인하세요.':outcome==='loading'?'확인된 선박부터 표시합니다. 아직 응답하지 않은 선박은 미확인입니다.':result.missingBoats.length?`현재 대상 중 ${result.missingBoats.length}척 미확인 · 미조회·실패는 예약 마감이 아닙니다.`:'조회 당시 정보입니다. 최종 잔여석은 공식 페이지에서 확인하세요.';
   if(!history && changed) note='현재 조건은 재조회가 필요합니다. 이전 조건에서 확인한 자료가 일부 보일 수 있습니다. '+(noTargets?'현재 조회 대상이 없어 지역·티어를 먼저 변경하세요.':'조회하기를 눌러 현재 대상의 잔여석을 새로 확인하세요.');
-  else if(!history && noTargets) note='선택한 지역·티어에 조회할 선박이 없습니다. 조건을 변경하거나 티어를 등록하세요.';
+  else if(!history && noTargets) note=tier==='sunsang-fleet'?'선택한 지역의 선상24 보유 목록이 비어 있습니다. 지역 조건을 변경하세요.':'선택한 지역·티어에 조회할 선박이 없습니다. 조건을 변경하거나 티어를 등록하세요.';
   else if(!history && issue && current?.message) note=current.message;
   else if(!history && !outcome) note='아직 이 월의 잔여석을 조회하지 않았습니다. 저장된 티어는 유지됩니다.';
   else if(!history && !result.events.length && (outcome==='success' || outcome==='empty')) note='선택 조건에 맞는 일정 없음 · 어종·인원 조건과 미확인 선박을 확인하세요. 예약 마감이라는 뜻은 아닙니다.';
@@ -69,7 +70,7 @@ export function renderQueryFeedback(root:HTMLElement,state:AppState,result:Retur
   const filteredEmpty=(outcome==='success' || outcome==='empty') && !result.events.length;
   const recover=!history && (changed || noTargets || filteredEmpty || outcome==='error' || outcome==='partial' || outcome==='cancelled' || outcome==='empty');
   get('query-recovery').hidden=!recover;
-  for(const [id,visible] of Object.entries({'recovery-fleet':noTargets,'recovery-region':noTargets || issue==='scope' || filteredEmpty,'recovery-tiers':noTargets,'recovery-species':!noTargets && filteredEmpty,'recovery-query':recover,'recovery-api':issue==='api','recovery-storage':issue==='storage','recovery-official':!noTargets && recover})) get(id).hidden=!visible;
+  for(const [id,visible] of Object.entries({'recovery-fleet':noTargets && tier!=='sunsang-fleet','recovery-region':noTargets || issue==='scope' || filteredEmpty,'recovery-tiers':noTargets,'recovery-species':!noTargets && filteredEmpty,'recovery-query':recover,'recovery-api':issue==='api','recovery-storage':issue==='storage','recovery-official':!noTargets && recover})) get(id).hidden=!visible;
 }
 
 export function scrollToControl(target:HTMLElement) {

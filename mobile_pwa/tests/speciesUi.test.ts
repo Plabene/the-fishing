@@ -5,6 +5,9 @@ import {vesselFetch} from './vesselFetch';
 import { emptyState } from '../src/models';
 import { saveState, loadState } from '../src/availabilityStore';
 import { initializeFleet } from '../src/defaultFleet';
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('species controls filter calendar/list/day, persist choices, switch months and preserve records without fetch',async()=>{
   const state=emptyState();state.month='2026-10';state.boats=[{uid:'998899',name:'어종 시험호',port:'항구',url:'https://thefishing.kr/reservation/list.php?uid=998899'}];state.selectedUids=['998899'];state.tiers.tier1=['998899'];
   state.events=['쭈꾸미&갑이','문어','다운샷','갑오징어'].map((trip,i)=>({id:String(i),uid:'998899',date:'2026-10-26',trip,speciesKey:i===0 ? '주꾸미':trip,port:'',departure:'',remaining:10,verified:true,observedAt:new Date().toISOString(),source:'imported' as const}));

@@ -4,6 +4,9 @@ import 'fake-indexeddb/auto';
 import {vesselFetch} from './vesselFetch';
 import { emptyState } from '../src/models';
 import { loadState, saveState } from '../src/availabilityStore';
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('a user connects the API then reads and saves a month without browser requests to the source',async()=>{
   localStorage.clear();localStorage.setItem('thefishing-availability-api','');const state=emptyState();state.month='2026-10';state.boats=[{uid:'6130',name:'검증 선박',port:'항구',url:'https://thefishing.kr/reservation/list.php?uid=6130'}];state.selectedUids=['6130'];state.tiers.tier1=['6130'];
   await saveState(state);document.body.innerHTML='<div id="app"></div>';

@@ -5,6 +5,7 @@ import {defaultFleet} from '../src/defaultFleet';
 import {matchesRegion,emptyRegion,commonRegion} from '../src/regions';
 import {boatPlatform,duplicateCandidates} from '../src/platforms';
 import {uniqueFleet,platformCounts} from '../src/fleetList';
+import {vesselFetch} from './vesselFetch';
 import {saveState,loadState} from '../src/availabilityStore';
 import {PUBLISHED_PREFERENCES_VERSION} from '../src/publishedPreferences';
 import type {AppState} from '../src/models';
@@ -25,7 +26,7 @@ test('real Gunsan catalog includes both platforms under every Jeonbuk spelling; 
 
 test('Gunsan platform counts match visible rows; tier registration, selection, month change and backups preserve state without re-fetching',async()=>{
   const state=defaultFleet();state.publishedPreferencesVersion=PUBLISHED_PREFERENCES_VERSION;state.selectedRegion={...emptyRegion(),province:'전북',local:'군산'};await saveState(state);
-  document.body.innerHTML='<div id="app"></div>';localStorage.clear();const request=vi.fn(()=>Promise.reject(new Error('Unexpected fetch')));vi.stubGlobal('fetch',request);
+  document.body.innerHTML='<div id="app"></div>';localStorage.clear();const request=vi.fn(()=>Promise.reject(new Error('Unexpected fetch')));vi.stubGlobal('fetch',vesselFetch(request));
   try {
     await import('../src/main');const el=(s:string)=>document.querySelector<HTMLElement>(s)!;
     const settle=()=>vi.waitFor(()=>expect(el('#app').getAttribute('aria-busy')).toBe('false'),{timeout:10000});await settle();

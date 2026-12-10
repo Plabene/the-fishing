@@ -26,6 +26,9 @@ async function get(url,max,type) {
   }
 }
 const results=[],reports=[],candidates=new Map(),knownHosts=new Set(sources.map(s=>s.host));
+// Some operator navigation IDs appear on sibling pages too. Exclude the
+// verified non-vessel IDs before counting or publishing any source's rows.
+const excludedIds=new Set(sources.flatMap(source=>source.excludeShipIds || []));
 for(const source of sources) {
   if(!/^[a-z0-9-]+\.sunsang24\.com$/.test(source.host) || ['api','service','www'].includes(source.host.split('.')[0])) throw new Error('공개 선사 주소만 수집할 수 있습니다.');
   const url=`https://${source.host}/ship/schedule_fleet`;
@@ -33,6 +36,8 @@ for(const source of sources) {
     let boats,at,discovered=[];
     if(useApi) {const value=JSON.parse(await get(`${api}/v1/sunsang24/catalog?host=${source.host}`,1000000,'application/json'));boats=validatePublicFleet(value,source);at=value.observedAt;if(Array.isArray(value.candidateHosts)) discovered=value.candidateHosts.slice(0,300).filter(h=>typeof h==='string' && publicCandidateHost(`https://${h}/`)===h);}
     else {const robots=await get(`https://${source.host}/robots.txt`,100000,'text/plain');if(!robotsAllows(robots,'/ship/schedule_fleet')) throw new Error('robots 접근 제한');const html=await get(url,12000000,'text/html');at=new Date().toISOString();boats=parsePublicFleet(html,source,at);discovered=discoverPublicHosts(html,source.host);}
+    boats=boats.filter(boat=>!excludedIds.has(boat.shipId));
+    if(!boats.length) throw new Error('검증된 선박 없음');
     for(const host of discovered) if(!knownHosts.has(host)) {const evidence=candidates.get(host)||new Set();evidence.add(url);candidates.set(host,evidence);}
     results.push(boats);
     reports.push({host:source.host,status:'OK',checkedAt:at,listed:boats.length,shipIds:boats.map(b=>b.shipId)});console.log(`public directory ${source.host} ${boats.length}`);

@@ -6,6 +6,9 @@ import { saveState,loadState } from '../src/availabilityStore';
 import { defaultFleet } from '../src/defaultFleet';
 import published from '../src/data/publishedPreferences.json';
 
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('month query form, people filter, list/day views and empty month work end to end',async()=>{
   const fleet=defaultFleet();fleet.month='2026-10'; await saveState(fleet);
   document.body.innerHTML='<div id="app"></div>';

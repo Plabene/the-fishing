@@ -3,7 +3,7 @@ import type { AvailabilityProvider, ProviderResult } from './provider';
 import {boatPlatform} from './platforms';
 import {uniqueFleet} from './fleetList';
 export interface LiveRow {boat:Boat; result:ProviderResult}
-export type QueryConcurrency=number|{perPlatform:number};
+export type QueryConcurrency=number|{perPlatform:number;groupBy?:(boat:Boat)=>string};
 export async function collectMonth(provider:AvailabilityProvider,boats:Boat[],month:string,signal:AbortSignal,onProgress:(rows:LiveRow[],total:number)=>void=()=>{},concurrency:QueryConcurrency=1) {
   const unique=uniqueFleet(boats),completed:Array<LiveRow|undefined>=new Array(unique.length);
   // Let both platforms start promptly even when every TheFishing boat precedes Sunsang24 in tier order.
@@ -15,26 +15,47 @@ export async function collectMonth(provider:AvailabilityProvider,boats:Boat[],mo
   const queues=typeof concurrency==='number'?[queue]:[
     queue.filter(i=>boatPlatform(unique[i])!=='sunsang24'),queue.filter(i=>boatPlatform(unique[i])==='sunsang24'),
   ];
+  const groupBy=typeof concurrency==='number'?undefined:concurrency.groupBy;
+  // Each homepage occupies only one slot. Its sibling boats share the same
+  // response in Sunsang24PublicApi and publish their results as a group.
+  const workQueues=queues.map(indices=>{
+    if(!groupBy) return indices.map(index=>[index]);
+    const grouped=new Map<string,number[]>();
+    for(const index of indices) {
+      const key=groupBy(unique[index]);
+      const group=grouped.get(key) || [];
+      group.push(index);
+      grouped.set(key,group);
+    }
+    return [...grouped.values()];
+  });
   const limit=Math.max(1,Math.min(3,Math.floor(typeof concurrency==='number'?concurrency:concurrency.perPlatform)||1));
   let stopped=false,cancelled=false;const stoppedPlatforms=new Set<string>();
   const rows=()=>completed.filter((row):row is LiveRow=>!!row);
-  async function worker(pool:{queue:number[];next:number}) {
+  async function worker(pool:{queue:number[][];next:number}) {
     while(pool.next<pool.queue.length) {
-      if(signal.aborted) {cancelled=true;return;}
-      const index=pool.queue[pool.next++],boat=unique[index];
-      if(stoppedPlatforms.has(boatPlatform(boat))) continue;
-      try {
-        const result=await provider.readMonth(boat,month,signal);
-        completed[index]={boat,result};if(result.stop) {stopped=true;stoppedPlatforms.add(boatPlatform(boat));}
-        onProgress(rows(),unique.length);
-      } catch(error) {
-        if(signal.aborted) {cancelled=true;return;}
-        completed[index]={boat,result:{status:'API_UNAVAILABLE',events:[],message:'이 플랫폼의 조회 처리에 실패했습니다.',source:'api',stop:true}};
-        stopped=true;stoppedPlatforms.add(boatPlatform(boat));onProgress(rows(),unique.length);
+      const group=pool.queue[pool.next++];
+      let updated=false;
+      for(const index of group) {
+        if(signal.aborted) {cancelled=true;break;}
+        const boat=unique[index],platform=boatPlatform(boat);
+        if(stoppedPlatforms.has(platform)) continue;
+        try {
+          const result=await provider.readMonth(boat,month,signal);
+          completed[index]={boat,result};
+          if(result.stop) {stopped=true;stoppedPlatforms.add(platform);}
+        } catch {
+          if(signal.aborted) {cancelled=true;break;}
+          completed[index]={boat,result:{status:'API_UNAVAILABLE',events:[],message:'이 플랫폼의 조회 처리에 실패했습니다.',source:'api',stop:true}};
+          stopped=true;stoppedPlatforms.add(platform);
+        }
+        updated=true;
       }
+      if(updated) onProgress(rows(),unique.length);
+      if(cancelled) return;
     }
   }
-  await Promise.all(queues.flatMap(queue=>{const pool={queue,next:0};return Array.from({length:Math.min(queue.length,limit)},()=>worker(pool));}));
+  await Promise.all(workQueues.flatMap(queue=>{const pool={queue,next:0};return Array.from({length:Math.min(queue.length,limit)},()=>worker(pool));}));
   return {rows:rows(),stopped,cancelled,total:unique.length};
 }
 export function applyLiveResults(current:AppState,month:string,rows:LiveRow[]):AppState {

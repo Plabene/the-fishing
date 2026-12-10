@@ -5,6 +5,9 @@ import {vesselFetch} from './vesselFetch';
 import {emptyState,type AppState} from '../src/models';
 import {saveState,loadState} from '../src/availabilityStore';
 
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('completed boats appear before the batch finishes, remain interactive, and survive cancellation without replacing other boats',async()=>{
   const state=emptyState();state.month='2026-10';
   state.boats=['991','992','993'].map(uid=>({uid,name:`선박 ${uid}`,port:'항구',url:`https://thefishing.kr/reservation/list.php?uid=${uid}`}));state.selectedUids=state.boats.map(b=>b.uid);state.tiers.tier1=[...state.selectedUids];

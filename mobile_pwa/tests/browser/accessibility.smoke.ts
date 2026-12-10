@@ -10,6 +10,15 @@ test('responsive keyboard journey preserves exact filters, data, focus and nativ
   await page.screenshot({path:testInfo.outputPath('before.png'),fullPage:true});
   const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
   expect(await overflow()).toBe(true);
+  const wholeFleet=page.locator('[data-tier=sunsang-fleet]');
+  await wholeFleet.press('Enter');
+  await expect(wholeFleet).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-platform=sunsang24]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#query-target')).toContainText('전국 전체 목록은 확인되지 않았습니다');
+  await expect(page.locator('#fixture-requests')).toHaveText('요청 0');
+  expect(await overflow()).toBe(true);
+  await page.locator('[data-tier=all]').press('Enter');
+  await expect(page.locator('[data-tier=all]')).toHaveAttribute('aria-pressed','true');
   await page.locator('#fixture-scenario').press('Tab');
   await expect(page.locator('#skip-results')).toBeFocused();
   await expect(page.locator('#skip-results')).toHaveCSS('clip-path','none');

@@ -4,6 +4,9 @@ import 'fake-indexeddb/auto';
 import {vesselFetch} from './vesselFetch';
 import {emptyState} from '../src/models';
 import {loadState,saveState} from '../src/availabilityStore';
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('regional API requests, calendar, filtered boat selection and month changes stay consistent',async()=>{
   const state=emptyState();state.month='2026-10';state.boats=[
     {uid:'9987',name:'서해 시험호',port:'오천항',url:'https://thefishing.kr/reservation/list.php?uid=9987',region:{sea:'서해권',province:'충청남도',local:'보령시'}},

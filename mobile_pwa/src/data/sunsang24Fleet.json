@@ -1,5 +1,5 @@
 {
-  "version": "ef94796021320f9a",
+  "version": "5f8e10d385eeab37",
   "source": "PC catalog plus verified public provider directories; no seat data",
   "boats": [
     {
@@ -43,7 +43,7 @@
       "areaId": "",
       "sea": "제주권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=93",
-      "observedAt": "2026-10-26T02:08:01.040Z",
+      "observedAt": "2026-12-10T06:10:57.888Z",
       "sourceUrl": "https://ninedragon.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -60,8 +60,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=115",
-      "observedAt": "2026-10-26T02:08:16.056Z",
-      "sourceUrl": "https://rkclgh.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:12.446Z",
+      "sourceUrl": "https://rkclgh.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "155",
@@ -75,7 +76,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=155",
-      "observedAt": "2026-10-26T03:04:20.438Z",
+      "observedAt": "2026-12-10T06:11:38.656Z",
       "sourceUrl": "https://homerun.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -92,7 +93,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=164",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -165,8 +166,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=299",
-      "observedAt": "2026-10-26T02:08:23.126Z",
-      "sourceUrl": "https://ocpro.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:18.210Z",
+      "sourceUrl": "https://ocpro.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "300",
@@ -180,8 +182,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=300",
-      "observedAt": "2026-10-26T02:08:23.126Z",
-      "sourceUrl": "https://ocpro.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:18.210Z",
+      "sourceUrl": "https://ocpro.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "307",
@@ -195,8 +198,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=307",
-      "observedAt": "2026-10-26T02:08:23.126Z",
-      "sourceUrl": "https://ocpro.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:18.210Z",
+      "sourceUrl": "https://ocpro.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "310",
@@ -239,8 +243,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=320",
-      "observedAt": "2026-10-26T02:08:36.346Z",
-      "sourceUrl": "https://princeho.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:31.042Z",
+      "sourceUrl": "https://princeho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "321",
@@ -268,7 +273,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=324",
-      "observedAt": "2026-10-26T02:07:17.477Z",
+      "observedAt": "2026-12-10T06:10:15.941Z",
       "sourceUrl": "https://gosu.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -299,8 +304,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=338",
-      "observedAt": "2026-10-26T02:18:43.517Z",
-      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:35.223Z",
+      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "339",
@@ -342,8 +348,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=344",
-      "observedAt": "2026-10-26T05:30:25.004Z",
-      "sourceUrl": "https://cjh.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:33.592Z",
+      "sourceUrl": "https://cjh.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "347",
@@ -371,7 +378,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=350",
-      "observedAt": "2026-10-26T05:30:34.994Z",
+      "observedAt": "2026-12-10T06:11:44.722Z",
       "sourceUrl": "https://town.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -388,7 +395,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=352",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:23.639Z",
       "sourceUrl": "https://redfox.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -404,8 +411,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=360",
-      "observedAt": "2026-10-26T02:08:30.046Z",
-      "sourceUrl": "https://seojin.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:24.623Z",
+      "sourceUrl": "https://seojin.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "365",
@@ -447,7 +455,7 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=368",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:25.247Z",
       "sourceUrl": "https://juliana.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -491,7 +499,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=405",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://glutton.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -508,8 +516,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=409",
-      "observedAt": "2026-10-26T02:18:43.517Z",
-      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:35.223Z",
+      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "412",
@@ -551,7 +560,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=440",
-      "observedAt": "2026-10-26T05:30:48.617Z",
+      "observedAt": "2026-12-10T06:11:57.357Z",
       "sourceUrl": "https://master.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -638,7 +647,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=477",
-      "observedAt": "2026-10-26T02:07:50.006Z",
+      "observedAt": "2026-12-10T06:10:47.158Z",
       "sourceUrl": "https://emerald.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -714,6 +723,23 @@
       "observedAt": "2026-09-03T12:01:07+09:00"
     },
     {
+      "shipId": "487",
+      "uid": "sunsang24:ship:487",
+      "name": "드래곤호",
+      "port": "",
+      "departureArea": "",
+      "province": "전북특별자치도",
+      "local": "군산",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "서해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=487",
+      "observedAt": "2026-12-10T06:11:38.656Z",
+      "sourceUrl": "https://homerun.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
+    },
+    {
       "shipId": "490",
       "uid": "sunsang24:ship:490",
       "name": "루시호",
@@ -725,7 +751,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=490",
-      "observedAt": "2026-10-26T02:07:31.454Z",
+      "observedAt": "2026-12-10T06:10:27.866Z",
       "sourceUrl": "https://gunsan.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -784,7 +810,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=496",
-      "observedAt": "2026-10-26T02:07:17.477Z",
+      "observedAt": "2026-12-10T06:10:15.941Z",
       "sourceUrl": "https://gosu.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -801,7 +827,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=506",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -832,8 +858,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=512",
-      "observedAt": "2026-10-26T02:08:35.059Z",
-      "sourceUrl": "https://seamanho.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:29.477Z",
+      "sourceUrl": "https://seamanho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "515",
@@ -917,7 +944,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=563",
-      "observedAt": "2026-10-26T05:30:46.776Z",
+      "observedAt": "2026-12-10T06:11:55.740Z",
       "sourceUrl": "https://daon.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1004,7 +1031,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=602",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:22.573Z",
       "sourceUrl": "https://ysoceanstar.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1273,7 +1300,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=655",
-      "observedAt": "2026-10-26T05:30:39.611Z",
+      "observedAt": "2026-12-10T06:11:49.563Z",
       "sourceUrl": "https://alice.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1304,8 +1331,9 @@
       "areaId": "499",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=660",
-      "observedAt": "2026-10-26T02:08:26.757Z",
-      "sourceUrl": "https://daebak.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:21.756Z",
+      "sourceUrl": "https://daebak.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "661",
@@ -1319,8 +1347,9 @@
       "areaId": "499",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=661",
-      "observedAt": "2026-10-26T02:08:26.757Z",
-      "sourceUrl": "https://daebak.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:21.756Z",
+      "sourceUrl": "https://daebak.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "664",
@@ -1348,7 +1377,7 @@
       "areaId": "",
       "sea": "",
       "url": "https://www.sunsang24.com/ship/list?ship_no=669",
-      "observedAt": "2026-10-26T02:08:04.709Z",
+      "observedAt": "2026-12-10T06:11:01.998Z",
       "sourceUrl": "https://ns.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "unknown",
       "calendarObserved": true
@@ -1393,7 +1422,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=681",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:22.573Z",
       "sourceUrl": "https://ysoceanstar.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1452,8 +1481,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=698",
-      "observedAt": "2026-10-26T02:08:43.771Z",
-      "sourceUrl": "https://nature.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:36.952Z",
+      "sourceUrl": "https://nature.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "699",
@@ -1495,7 +1525,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=703",
-      "observedAt": "2026-10-26T05:30:41.423Z",
+      "observedAt": "2026-12-10T06:11:50.743Z",
       "sourceUrl": "https://k1f.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1512,7 +1542,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=709",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1543,7 +1573,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=722",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:23.639Z",
       "sourceUrl": "https://redfox.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -1560,7 +1590,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=723",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:23.639Z",
       "sourceUrl": "https://redfox.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -1577,7 +1607,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=725",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:28.583Z",
       "sourceUrl": "https://dolpung.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -1593,7 +1623,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=727",
-      "observedAt": "2026-10-26T05:30:46.776Z",
+      "observedAt": "2026-12-10T06:11:55.740Z",
       "sourceUrl": "https://daon.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1652,7 +1682,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=758",
-      "observedAt": "2026-10-26T05:30:36.850Z",
+      "observedAt": "2026-12-10T06:11:46.415Z",
       "sourceUrl": "https://namyoung.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1683,7 +1713,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=763",
-      "observedAt": "2026-10-26T05:30:41.423Z",
+      "observedAt": "2026-12-10T06:11:50.743Z",
       "sourceUrl": "https://k1f.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1700,7 +1730,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=769",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:22.573Z",
       "sourceUrl": "https://ysoceanstar.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -1786,7 +1816,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=826",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:21.487Z",
       "sourceUrl": "https://newstar.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -1830,7 +1860,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=832",
-      "observedAt": "2026-10-26T02:07:34.994Z",
+      "observedAt": "2026-12-10T06:10:31.186Z",
       "sourceUrl": "https://smgfishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1903,7 +1933,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=839",
-      "observedAt": "2026-10-26T02:07:27.742Z",
+      "observedAt": "2026-12-10T06:10:24.481Z",
       "sourceUrl": "https://kingstarho.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1934,8 +1964,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=850",
-      "observedAt": "2026-10-26T05:30:25.004Z",
-      "sourceUrl": "https://cjh.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:33.592Z",
+      "sourceUrl": "https://cjh.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "853",
@@ -1949,7 +1980,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=853",
-      "observedAt": "2026-10-26T02:07:25.498Z",
+      "observedAt": "2026-12-10T06:10:22.811Z",
       "sourceUrl": "https://giant.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1966,7 +1997,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=869",
-      "observedAt": "2026-10-26T02:07:21.338Z",
+      "observedAt": "2026-12-10T06:10:19.489Z",
       "sourceUrl": "https://carnival.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -1983,7 +2014,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=870",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -2013,8 +2044,9 @@
       "areaId": "498",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=884",
-      "observedAt": "2026-10-26T02:08:21.328Z",
-      "sourceUrl": "https://jh.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:17.172Z",
+      "sourceUrl": "https://jh.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "885",
@@ -2028,8 +2060,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://think.sunsang24.com/ship/schedule_fleet/202610",
-      "observedAt": "2026-10-26T02:08:12.464Z",
-      "sourceUrl": "https://think.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:09.743Z",
+      "sourceUrl": "https://think.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "894",
@@ -2085,7 +2118,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=903",
-      "observedAt": "2026-10-26T02:07:15.528Z",
+      "observedAt": "2026-12-10T06:10:14.629Z",
       "sourceUrl": "https://blackpink.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2144,7 +2177,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=918",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2161,7 +2194,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=921",
-      "observedAt": "2026-10-26T02:07:48.218Z",
+      "observedAt": "2026-12-10T06:10:45.910Z",
       "sourceUrl": "https://busung.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2220,7 +2253,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=937",
-      "observedAt": "2026-10-26T05:30:29.761Z",
+      "observedAt": "2026-12-10T06:11:40.496Z",
       "sourceUrl": "https://bluestar.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2237,7 +2270,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=944",
-      "observedAt": "2026-10-26T02:07:29.511Z",
+      "observedAt": "2026-12-10T06:10:26.145Z",
       "sourceUrl": "https://seo.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2254,7 +2287,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=946",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://live.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2271,7 +2304,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=948",
-      "observedAt": "2026-10-26T02:07:29.511Z",
+      "observedAt": "2026-12-10T06:10:26.145Z",
       "sourceUrl": "https://seo.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2288,7 +2321,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=959",
-      "observedAt": "2026-10-26T05:30:31.295Z",
+      "observedAt": "2026-12-10T06:11:41.740Z",
       "sourceUrl": "https://pointfishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2305,7 +2338,7 @@
       "areaId": "496",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=960",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:26.800Z",
       "sourceUrl": "https://paragon.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -2363,7 +2396,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=995",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:17.171Z",
       "sourceUrl": "https://happydream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2380,7 +2413,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=997",
-      "observedAt": "2026-10-26T05:30:46.776Z",
+      "observedAt": "2026-12-10T06:11:55.740Z",
       "sourceUrl": "https://daon.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2397,7 +2430,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1004",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:19.807Z",
       "sourceUrl": "https://manjinstar.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -2413,7 +2446,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1005",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:19.807Z",
       "sourceUrl": "https://manjinstar.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2430,7 +2463,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1033",
-      "observedAt": "2026-10-26T05:30:52.829Z",
+      "observedAt": "2026-12-10T06:12:01.526Z",
       "sourceUrl": "https://signature.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2461,7 +2494,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1039",
-      "observedAt": "2026-10-26T02:07:29.511Z",
+      "observedAt": "2026-12-10T06:10:26.145Z",
       "sourceUrl": "https://seo.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2478,7 +2511,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1043",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2495,7 +2528,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1047",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://glutton.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2610,7 +2643,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1088",
-      "observedAt": "2026-10-26T02:07:29.511Z",
+      "observedAt": "2026-12-10T06:10:26.145Z",
       "sourceUrl": "https://seo.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -2641,7 +2674,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1108",
-      "observedAt": "2026-10-26T02:07:59.326Z",
+      "observedAt": "2026-12-10T06:10:56.164Z",
       "sourceUrl": "https://moonlight.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2658,7 +2691,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1117",
-      "observedAt": "2026-10-26T02:07:50.006Z",
+      "observedAt": "2026-12-10T06:10:47.158Z",
       "sourceUrl": "https://emerald.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -2675,7 +2708,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1119",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:13.726Z",
       "sourceUrl": "https://sungbin.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -2691,7 +2724,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1121",
-      "observedAt": "2026-10-28T06:01:58.375Z",
+      "observedAt": "2026-12-10T06:12:29.812Z",
       "sourceUrl": "https://kingkong.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -2749,7 +2782,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1144",
-      "observedAt": "2026-10-26T02:07:43.322Z",
+      "observedAt": "2026-12-10T06:10:40.170Z",
       "sourceUrl": "https://nice.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2766,7 +2799,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1149",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:10.128Z",
       "sourceUrl": "https://blackdragon.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -2838,7 +2871,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1172",
-      "observedAt": "2026-10-26T02:07:50.486Z",
+      "observedAt": "2026-12-10T06:10:48.836Z",
       "sourceUrl": "https://bins.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2855,7 +2888,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1173",
-      "observedAt": "2026-10-26T02:07:50.486Z",
+      "observedAt": "2026-12-10T06:10:48.836Z",
       "sourceUrl": "https://bins.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2886,8 +2919,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1188",
-      "observedAt": "2026-10-26T02:08:31.505Z",
-      "sourceUrl": "https://hi.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:26.302Z",
+      "sourceUrl": "https://hi.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1199",
@@ -2901,7 +2935,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1199",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -2960,7 +2994,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1221",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -3019,7 +3053,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1238",
-      "observedAt": "2026-10-26T02:07:23.197Z",
+      "observedAt": "2026-12-10T06:10:21.171Z",
       "sourceUrl": "https://thumb.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3050,7 +3084,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1250",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3067,7 +3101,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1251",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -3083,7 +3117,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1252",
-      "observedAt": "2026-10-26T02:07:29.511Z",
+      "observedAt": "2026-12-10T06:10:26.145Z",
       "sourceUrl": "https://seo.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3100,7 +3134,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1253",
-      "observedAt": "2026-10-26T03:04:20.438Z",
+      "observedAt": "2026-12-10T06:11:38.656Z",
       "sourceUrl": "https://homerun.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3131,7 +3165,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1293",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3162,8 +3196,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1330",
-      "observedAt": "2026-10-26T02:18:43.517Z",
-      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:35.223Z",
+      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1331",
@@ -3177,7 +3212,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1331",
-      "observedAt": "2026-10-26T02:07:55.657Z",
+      "observedAt": "2026-12-10T06:10:53.736Z",
       "sourceUrl": "https://ranger.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3208,7 +3243,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1339",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3225,7 +3260,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1341",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3256,7 +3291,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1343",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3273,7 +3308,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1344",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3290,7 +3325,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1345",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3335,7 +3370,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1370",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:08.980Z",
       "sourceUrl": "https://chf.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3352,7 +3387,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1371",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:08.980Z",
       "sourceUrl": "https://chf.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -3396,7 +3431,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1391",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:10.128Z",
       "sourceUrl": "https://blackdragon.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -3412,7 +3447,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1392",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:12.378Z",
       "sourceUrl": "https://yongyong.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -3428,7 +3463,7 @@
       "areaId": "457",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1393",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:12.378Z",
       "sourceUrl": "https://yongyong.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -3444,7 +3479,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1394",
-      "observedAt": "2026-10-26T05:31:00.072Z",
+      "observedAt": "2026-12-10T06:12:07.942Z",
       "sourceUrl": "https://taepyoung.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3517,7 +3552,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1413",
-      "observedAt": "2026-10-26T02:07:53.865Z",
+      "observedAt": "2026-12-10T06:10:52.125Z",
       "sourceUrl": "https://newhanil.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3534,8 +3569,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1418",
-      "observedAt": "2026-10-26T02:08:28.745Z",
-      "sourceUrl": "https://bj.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:23.374Z",
+      "sourceUrl": "https://bj.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1419",
@@ -3568,7 +3604,7 @@
     {
       "shipId": "1427",
       "uid": "sunsang24:ship:1427",
-      "name": "두모2호",
+      "name": "뉴청용호(구 두모2호)",
       "port": "",
       "departureArea": "",
       "province": "경상남도",
@@ -3577,7 +3613,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1427",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:18.799Z",
       "sourceUrl": "https://cyfishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3594,7 +3630,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1433",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3628,6 +3664,23 @@
       "observedAt": "2026-09-03T12:01:07+09:00"
     },
     {
+      "shipId": "1462",
+      "uid": "sunsang24:ship:1462",
+      "name": "뉴빅터호",
+      "port": "",
+      "departureArea": "",
+      "province": "전북특별자치도",
+      "local": "부안",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "서해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=1462",
+      "observedAt": "2026-12-10T06:10:32.880Z",
+      "sourceUrl": "https://victor.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
+    },
+    {
       "shipId": "1463",
       "uid": "sunsang24:ship:1463",
       "name": "복성호",
@@ -3653,8 +3706,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1468",
-      "observedAt": "2026-10-26T02:08:19.565Z",
-      "sourceUrl": "https://horeng2.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:15.598Z",
+      "sourceUrl": "https://horeng2.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1470",
@@ -3668,7 +3722,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1470",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:11.239Z",
       "sourceUrl": "https://specialdream.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -3699,7 +3753,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1491",
-      "observedAt": "2026-10-26T02:07:51.850Z",
+      "observedAt": "2026-12-10T06:10:50.490Z",
       "sourceUrl": "https://dongwon.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3716,7 +3770,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1494",
-      "observedAt": "2026-10-26T02:07:41.322Z",
+      "observedAt": "2026-12-10T06:10:38.830Z",
       "sourceUrl": "https://yukangfishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3733,7 +3787,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1502",
-      "observedAt": "2026-10-26T02:07:36.866Z",
+      "observedAt": "2026-12-10T06:10:32.880Z",
       "sourceUrl": "https://victor.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3806,7 +3860,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1527",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:12.378Z",
       "sourceUrl": "https://yongyong.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3851,8 +3905,9 @@
       "areaId": "497",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1530",
-      "observedAt": "2026-10-26T02:08:08.229Z",
-      "sourceUrl": "https://doji.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:04.836Z",
+      "sourceUrl": "https://doji.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1536",
@@ -3936,7 +3991,7 @@
       "areaId": "",
       "sea": "동해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1607",
-      "observedAt": "2026-10-26T02:07:57.464Z",
+      "observedAt": "2026-12-10T06:10:54.927Z",
       "sourceUrl": "https://arena.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -3995,7 +4050,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1636",
-      "observedAt": "2026-10-26T05:30:51.427Z",
+      "observedAt": "2026-12-10T06:11:59.825Z",
       "sourceUrl": "https://hookstar.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4012,7 +4067,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1645",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://inhaefishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4029,7 +4084,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1647",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4144,8 +4199,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1710",
-      "observedAt": "2026-10-26T02:18:43.517Z",
-      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:35.223Z",
+      "sourceUrl": "https://marineho.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1726",
@@ -4215,8 +4271,9 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1773",
-      "observedAt": "2026-10-26T02:08:37.613Z",
-      "sourceUrl": "https://goldroger.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:32.040Z",
+      "sourceUrl": "https://goldroger.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1783",
@@ -4244,7 +4301,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1797",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4261,7 +4318,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1798",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4393,7 +4450,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1845",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:08.980Z",
       "sourceUrl": "https://chf.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4410,8 +4467,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1846",
-      "observedAt": "2026-10-26T02:08:28.745Z",
-      "sourceUrl": "https://bj.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:23.374Z",
+      "sourceUrl": "https://bj.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1847",
@@ -4495,8 +4553,9 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://doublek.sunsang24.com/ship/schedule_fleet",
-      "observedAt": "2026-10-26T02:08:09.642Z",
-      "sourceUrl": "https://doublek.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:06.411Z",
+      "sourceUrl": "https://doublek.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1869",
@@ -4524,8 +4583,9 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://doublek.sunsang24.com/ship/schedule_fleet",
-      "observedAt": "2026-10-26T02:08:09.642Z",
-      "sourceUrl": "https://doublek.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:06.411Z",
+      "sourceUrl": "https://doublek.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "1872",
@@ -4539,7 +4599,7 @@
       "areaId": "459",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1872",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:17.171Z",
       "sourceUrl": "https://happydream.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -4583,7 +4643,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1907",
-      "observedAt": "2026-10-26T02:07:29.511Z",
+      "observedAt": "2026-12-10T06:10:26.145Z",
       "sourceUrl": "https://seo.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4628,7 +4688,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1950",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:12.378Z",
       "sourceUrl": "https://yongyong.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4645,7 +4705,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1954",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:15.522Z",
       "sourceUrl": "https://2pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4662,7 +4722,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1955",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:15.522Z",
       "sourceUrl": "https://2pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4735,8 +4795,9 @@
       "areaId": "499",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1971",
-      "observedAt": "2026-10-26T02:08:33.275Z",
-      "sourceUrl": "https://metafishingclub.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:27.939Z",
+      "sourceUrl": "https://metafishingclub.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1975",
@@ -4764,8 +4825,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1976",
-      "observedAt": "2026-10-26T02:08:24.937Z",
-      "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:19.930Z",
+      "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "1979",
@@ -4779,7 +4841,7 @@
       "areaId": "",
       "sea": "",
       "url": "https://www.sunsang24.com/ship/list?ship_no=1979",
-      "observedAt": "2026-10-26T02:08:14.163Z",
+      "observedAt": "2026-12-10T06:11:11.319Z",
       "sourceUrl": "https://pigho.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "unknown",
       "calendarObserved": false
@@ -4908,7 +4970,7 @@
       "areaId": "",
       "sea": "제주권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2012",
-      "observedAt": "2026-10-26T02:08:06.566Z",
+      "observedAt": "2026-12-10T06:11:03.625Z",
       "sourceUrl": "https://jejuseastar.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4939,7 +5001,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2021",
-      "observedAt": "2026-10-26T03:04:20.438Z",
+      "observedAt": "2026-12-10T06:11:38.656Z",
       "sourceUrl": "https://homerun.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -4998,7 +5060,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2030",
-      "observedAt": "2026-10-26T02:07:45.166Z",
+      "observedAt": "2026-12-10T06:10:41.826Z",
       "sourceUrl": "https://profishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -5085,8 +5147,9 @@
       "areaId": "498",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2065",
-      "observedAt": "2026-10-26T02:08:17.825Z",
-      "sourceUrl": "https://eungabi.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:14.006Z",
+      "sourceUrl": "https://eungabi.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2068",
@@ -5170,7 +5233,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2079",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -5355,7 +5418,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2106",
-      "observedAt": "2026-10-26T03:04:23.881Z",
+      "observedAt": "2026-12-10T06:11:58.583Z",
       "sourceUrl": "https://ksnaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -5372,7 +5435,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2110",
-      "observedAt": "2026-10-26T03:04:23.881Z",
+      "observedAt": "2026-12-10T06:11:58.583Z",
       "sourceUrl": "https://ksnaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -5389,7 +5452,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2113",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -5532,8 +5595,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2171",
-      "observedAt": "2026-10-26T02:08:24.937Z",
-      "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:19.930Z",
+      "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2175",
@@ -5749,7 +5813,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2238",
-      "observedAt": "2026-10-26T02:07:33.452Z",
+      "observedAt": "2026-12-10T06:10:29.237Z",
       "sourceUrl": "https://hitfleet.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -5990,8 +6054,9 @@
       "areaId": "500",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2299",
-      "observedAt": "2026-10-26T02:08:24.937Z",
-      "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:19.930Z",
+      "sourceUrl": "https://akbari.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2311",
@@ -6005,7 +6070,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2311",
-      "observedAt": "2026-10-26T03:04:20.438Z",
+      "observedAt": "2026-12-10T06:11:38.656Z",
       "sourceUrl": "https://homerun.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6022,7 +6087,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2312",
-      "observedAt": "2026-10-26T03:04:20.438Z",
+      "observedAt": "2026-12-10T06:11:38.656Z",
       "sourceUrl": "https://homerun.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6053,8 +6118,9 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://nurifishing.sunsang24.com/ship/schedule_fleet/0",
-      "observedAt": "2026-10-26T02:08:11.025Z",
-      "sourceUrl": "https://nurifishing.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:08.077Z",
+      "sourceUrl": "https://nurifishing.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2323",
@@ -6068,8 +6134,9 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://nurifishing.sunsang24.com/ship/schedule_fleet/0",
-      "observedAt": "2026-10-26T02:08:11.025Z",
-      "sourceUrl": "https://nurifishing.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:08.077Z",
+      "sourceUrl": "https://nurifishing.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": true
     },
     {
       "shipId": "2325",
@@ -6265,7 +6332,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2370",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6282,7 +6349,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2372",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6299,7 +6366,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2373",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6316,7 +6383,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2374",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://hifish.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6333,7 +6400,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2380",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6350,7 +6417,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2381",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6367,7 +6434,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2383",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6384,7 +6451,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2384",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6401,7 +6468,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2386",
-      "observedAt": "2026-10-26T02:07:36.866Z",
+      "observedAt": "2026-12-10T06:10:32.880Z",
       "sourceUrl": "https://victor.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6474,7 +6541,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2413",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6491,7 +6558,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2414",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6508,7 +6575,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2415",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6525,7 +6592,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2416",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -6542,7 +6609,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2417",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6643,7 +6710,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2442",
-      "observedAt": "2026-10-26T02:07:34.994Z",
+      "observedAt": "2026-12-10T06:10:31.186Z",
       "sourceUrl": "https://smgfishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6733,8 +6800,9 @@
       "areaId": "499",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2459",
-      "observedAt": "2026-10-26T02:08:26.757Z",
-      "sourceUrl": "https://daebak.sunsang24.com/ship/schedule_fleet"
+      "observedAt": "2026-12-10T06:11:21.756Z",
+      "sourceUrl": "https://daebak.sunsang24.com/ship/schedule_fleet",
+      "calendarObserved": false
     },
     {
       "shipId": "2463",
@@ -6790,7 +6858,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2472",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -6877,7 +6945,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2495",
-      "observedAt": "2026-10-26T02:07:19.456Z",
+      "observedAt": "2026-12-10T06:10:17.443Z",
       "sourceUrl": "https://pro.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6950,7 +7018,7 @@
       "areaId": "456",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2509",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:21.487Z",
       "sourceUrl": "https://newstar.sunsang24.com/ship/schedule_fleet",
       "calendarObserved": true
     },
@@ -6966,7 +7034,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2510",
-      "observedAt": "2026-10-26T02:07:25.498Z",
+      "observedAt": "2026-12-10T06:10:22.811Z",
       "sourceUrl": "https://giant.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -6986,6 +7054,23 @@
       "observedAt": "2026-09-03T12:01:07+09:00"
     },
     {
+      "shipId": "2524",
+      "uid": "sunsang24:ship:2524",
+      "name": "세일호",
+      "port": "",
+      "departureArea": "",
+      "province": "경상남도",
+      "local": "통영",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "남해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=2524",
+      "observedAt": "2026-12-10T06:10:34.760Z",
+      "sourceUrl": "https://seil.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": true
+    },
+    {
       "shipId": "2525",
       "uid": "sunsang24:ship:2525",
       "name": "맛도리호",
@@ -6997,7 +7082,7 @@
       "areaId": "",
       "sea": "남해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2525",
-      "observedAt": "2026-10-28T02:24:28.233Z",
+      "observedAt": "2026-12-10T06:12:08.980Z",
       "sourceUrl": "https://chf.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -7014,7 +7099,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2533",
-      "observedAt": "2026-10-26T05:30:56.404Z",
+      "observedAt": "2026-12-10T06:12:04.777Z",
       "sourceUrl": "https://jayeonho.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -7325,7 +7410,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2608",
-      "observedAt": "2026-10-26T05:30:58.272Z",
+      "observedAt": "2026-12-10T06:12:06.323Z",
       "sourceUrl": "https://smgfishing.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -7398,7 +7483,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2623",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": true
@@ -7429,7 +7514,7 @@
       "areaId": "",
       "sea": "서해권",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2632",
-      "observedAt": "2026-10-26T02:07:14.084Z",
+      "observedAt": "2026-12-10T06:10:11.959Z",
       "sourceUrl": "https://gunsannaksi.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "public-provider-address",
       "calendarObserved": false
@@ -7446,24 +7531,41 @@
       "areaId": "",
       "sea": "",
       "url": "https://www.sunsang24.com/ship/list?ship_no=2663",
-      "observedAt": "2026-10-26T02:08:16.056Z",
+      "observedAt": "2026-12-10T06:11:12.446Z",
       "sourceUrl": "https://rkclgh.sunsang24.com/ship/schedule_fleet",
       "regionBasis": "unknown",
       "calendarObserved": true
+    },
+    {
+      "shipId": "2710",
+      "uid": "sunsang24:ship:2710",
+      "name": "에이스호",
+      "port": "",
+      "departureArea": "",
+      "province": "전북특별자치도",
+      "local": "부안",
+      "provinceId": "",
+      "areaId": "",
+      "sea": "서해권",
+      "url": "https://www.sunsang24.com/ship/list?ship_no=2710",
+      "observedAt": "2026-12-10T06:10:32.880Z",
+      "sourceUrl": "https://victor.sunsang24.com/ship/schedule_fleet",
+      "regionBasis": "public-provider-address",
+      "calendarObserved": false
     }
   ],
   "catalog": {
-    "checkedAt": "2026-10-28T06:01:58.375Z",
+    "checkedAt": "2026-12-10T06:12:28.744Z",
     "coverage": "registered-public-providers-only",
     "complete": false,
-    "listed": 175,
-    "retained": 326,
+    "listed": 173,
+    "retained": 332,
     "conflicts": [],
     "sources": [
       {
         "host": "gunsannaksi.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:14.084Z",
+        "checkedAt": "2026-12-10T06:10:11.959Z",
         "listed": 20,
         "shipIds": [
           "2413",
@@ -7491,7 +7593,7 @@
       {
         "host": "blackpink.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:15.528Z",
+        "checkedAt": "2026-12-10T06:10:14.629Z",
         "listed": 1,
         "shipIds": [
           "903"
@@ -7500,7 +7602,7 @@
       {
         "host": "gosu.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:17.477Z",
+        "checkedAt": "2026-12-10T06:10:15.941Z",
         "listed": 2,
         "shipIds": [
           "324",
@@ -7510,7 +7612,7 @@
       {
         "host": "pro.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:19.456Z",
+        "checkedAt": "2026-12-10T06:10:17.443Z",
         "listed": 10,
         "shipIds": [
           "1339",
@@ -7528,7 +7630,7 @@
       {
         "host": "carnival.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:21.338Z",
+        "checkedAt": "2026-12-10T06:10:19.489Z",
         "listed": 1,
         "shipIds": [
           "869"
@@ -7537,7 +7639,7 @@
       {
         "host": "thumb.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:23.197Z",
+        "checkedAt": "2026-12-10T06:10:21.171Z",
         "listed": 1,
         "shipIds": [
           "1238"
@@ -7546,7 +7648,7 @@
       {
         "host": "giant.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:25.498Z",
+        "checkedAt": "2026-12-10T06:10:22.811Z",
         "listed": 2,
         "shipIds": [
           "853",
@@ -7556,7 +7658,7 @@
       {
         "host": "kingstarho.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:27.742Z",
+        "checkedAt": "2026-12-10T06:10:24.481Z",
         "listed": 1,
         "shipIds": [
           "839"
@@ -7565,7 +7667,7 @@
       {
         "host": "seo.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:29.511Z",
+        "checkedAt": "2026-12-10T06:10:26.145Z",
         "listed": 6,
         "shipIds": [
           "944",
@@ -7579,7 +7681,7 @@
       {
         "host": "gunsan.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:31.454Z",
+        "checkedAt": "2026-12-10T06:10:27.866Z",
         "listed": 1,
         "shipIds": [
           "490"
@@ -7588,7 +7690,7 @@
       {
         "host": "mansour.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:33.452Z",
+        "checkedAt": "2026-12-10T06:10:29.237Z",
         "listed": 7,
         "shipIds": [
           "709",
@@ -7603,7 +7705,7 @@
       {
         "host": "ebeda.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:34.994Z",
+        "checkedAt": "2026-12-10T06:10:31.186Z",
         "listed": 2,
         "shipIds": [
           "832",
@@ -7613,29 +7715,34 @@
       {
         "host": "victor.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:36.866Z",
-        "listed": 2,
+        "checkedAt": "2026-12-10T06:10:32.880Z",
+        "listed": 4,
         "shipIds": [
+          "1462",
           "1502",
-          "2386"
+          "2386",
+          "2710"
         ]
       },
       {
         "host": "seil.sunsang24.com",
-        "status": "UNAVAILABLE",
-        "checkedAt": "2026-10-26T05:29:44.122Z",
-        "message": "HTTP 503"
+        "status": "OK",
+        "checkedAt": "2026-12-10T06:10:34.760Z",
+        "listed": 1,
+        "shipIds": [
+          "2524"
+        ]
       },
       {
         "host": "haeinho.sunsang24.com",
         "status": "UNAVAILABLE",
-        "checkedAt": "2026-10-26T05:29:46.892Z",
+        "checkedAt": "2026-12-10T06:10:35.073Z",
         "message": "HTTP 503"
       },
       {
         "host": "yukangfishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:41.322Z",
+        "checkedAt": "2026-12-10T06:10:38.830Z",
         "listed": 1,
         "shipIds": [
           "1494"
@@ -7644,7 +7751,7 @@
       {
         "host": "nice.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:43.322Z",
+        "checkedAt": "2026-12-10T06:10:40.170Z",
         "listed": 1,
         "shipIds": [
           "1144"
@@ -7653,7 +7760,7 @@
       {
         "host": "profishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:45.166Z",
+        "checkedAt": "2026-12-10T06:10:41.826Z",
         "listed": 1,
         "shipIds": [
           "2030"
@@ -7662,13 +7769,13 @@
       {
         "host": "hyunju.sunsang24.com",
         "status": "UNAVAILABLE",
-        "checkedAt": "2026-10-26T05:29:52.222Z",
+        "checkedAt": "2026-12-10T06:10:42.652Z",
         "message": "HTTP 503"
       },
       {
         "host": "busung.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:48.218Z",
+        "checkedAt": "2026-12-10T06:10:45.910Z",
         "listed": 1,
         "shipIds": [
           "921"
@@ -7677,7 +7784,7 @@
       {
         "host": "emerald.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:50.006Z",
+        "checkedAt": "2026-12-10T06:10:47.158Z",
         "listed": 2,
         "shipIds": [
           "477",
@@ -7687,7 +7794,7 @@
       {
         "host": "bins.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:50.486Z",
+        "checkedAt": "2026-12-10T06:10:48.836Z",
         "listed": 2,
         "shipIds": [
           "1172",
@@ -7697,7 +7804,7 @@
       {
         "host": "dongwon.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:51.850Z",
+        "checkedAt": "2026-12-10T06:10:50.490Z",
         "listed": 1,
         "shipIds": [
           "1491"
@@ -7706,7 +7813,7 @@
       {
         "host": "newhanil.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:53.865Z",
+        "checkedAt": "2026-12-10T06:10:52.125Z",
         "listed": 1,
         "shipIds": [
           "1413"
@@ -7715,7 +7822,7 @@
       {
         "host": "ranger.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:55.657Z",
+        "checkedAt": "2026-12-10T06:10:53.736Z",
         "listed": 1,
         "shipIds": [
           "1331"
@@ -7724,7 +7831,7 @@
       {
         "host": "arena.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:57.464Z",
+        "checkedAt": "2026-12-10T06:10:54.927Z",
         "listed": 1,
         "shipIds": [
           "1607"
@@ -7733,7 +7840,7 @@
       {
         "host": "moonlight.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:07:59.326Z",
+        "checkedAt": "2026-12-10T06:10:56.164Z",
         "listed": 1,
         "shipIds": [
           "1108"
@@ -7742,7 +7849,7 @@
       {
         "host": "ninedragon.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:01.040Z",
+        "checkedAt": "2026-12-10T06:10:57.888Z",
         "listed": 1,
         "shipIds": [
           "93"
@@ -7750,17 +7857,14 @@
       },
       {
         "host": "jejuzeus.sunsang24.com",
-        "status": "OK",
-        "checkedAt": "2026-10-26T02:08:02.701Z",
-        "listed": 1,
-        "shipIds": [
-          "2194"
-        ]
+        "status": "UNAVAILABLE",
+        "checkedAt": "2026-12-10T06:10:59.277Z",
+        "message": "HTTP 503"
       },
       {
         "host": "ns.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:04.709Z",
+        "checkedAt": "2026-12-10T06:11:01.998Z",
         "listed": 1,
         "shipIds": [
           "669"
@@ -7769,7 +7873,7 @@
       {
         "host": "jejuseastar.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:06.566Z",
+        "checkedAt": "2026-12-10T06:11:03.625Z",
         "listed": 1,
         "shipIds": [
           "2012"
@@ -7778,7 +7882,7 @@
       {
         "host": "doji.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:08.229Z",
+        "checkedAt": "2026-12-10T06:11:04.836Z",
         "listed": 1,
         "shipIds": [
           "1530"
@@ -7787,7 +7891,7 @@
       {
         "host": "doublek.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:09.642Z",
+        "checkedAt": "2026-12-10T06:11:06.411Z",
         "listed": 2,
         "shipIds": [
           "1867",
@@ -7797,7 +7901,7 @@
       {
         "host": "nurifishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:11.025Z",
+        "checkedAt": "2026-12-10T06:11:08.077Z",
         "listed": 2,
         "shipIds": [
           "2322",
@@ -7807,7 +7911,7 @@
       {
         "host": "think.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:12.464Z",
+        "checkedAt": "2026-12-10T06:11:09.743Z",
         "listed": 1,
         "shipIds": [
           "885"
@@ -7816,17 +7920,16 @@
       {
         "host": "pigho.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:14.163Z",
-        "listed": 2,
+        "checkedAt": "2026-12-10T06:11:11.319Z",
+        "listed": 1,
         "shipIds": [
-          "312",
           "1979"
         ]
       },
       {
         "host": "rkclgh.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:16.056Z",
+        "checkedAt": "2026-12-10T06:11:12.446Z",
         "listed": 2,
         "shipIds": [
           "115",
@@ -7836,7 +7939,7 @@
       {
         "host": "eungabi.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:17.825Z",
+        "checkedAt": "2026-12-10T06:11:14.006Z",
         "listed": 1,
         "shipIds": [
           "2065"
@@ -7845,7 +7948,7 @@
       {
         "host": "horeng2.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:19.565Z",
+        "checkedAt": "2026-12-10T06:11:15.598Z",
         "listed": 1,
         "shipIds": [
           "1468"
@@ -7854,7 +7957,7 @@
       {
         "host": "jh.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:21.328Z",
+        "checkedAt": "2026-12-10T06:11:17.172Z",
         "listed": 1,
         "shipIds": [
           "884"
@@ -7863,7 +7966,7 @@
       {
         "host": "ocpro.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:23.126Z",
+        "checkedAt": "2026-12-10T06:11:18.210Z",
         "listed": 3,
         "shipIds": [
           "300",
@@ -7874,7 +7977,7 @@
       {
         "host": "akbari.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:24.937Z",
+        "checkedAt": "2026-12-10T06:11:19.930Z",
         "listed": 3,
         "shipIds": [
           "1976",
@@ -7885,7 +7988,7 @@
       {
         "host": "daebak.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:26.757Z",
+        "checkedAt": "2026-12-10T06:11:21.756Z",
         "listed": 3,
         "shipIds": [
           "660",
@@ -7896,7 +7999,7 @@
       {
         "host": "bj.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:28.745Z",
+        "checkedAt": "2026-12-10T06:11:23.374Z",
         "listed": 2,
         "shipIds": [
           "1418",
@@ -7906,7 +8009,7 @@
       {
         "host": "seojin.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:30.046Z",
+        "checkedAt": "2026-12-10T06:11:24.623Z",
         "listed": 1,
         "shipIds": [
           "360"
@@ -7915,7 +8018,7 @@
       {
         "host": "hi.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:31.505Z",
+        "checkedAt": "2026-12-10T06:11:26.302Z",
         "listed": 1,
         "shipIds": [
           "1188"
@@ -7924,7 +8027,7 @@
       {
         "host": "metafishingclub.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:33.275Z",
+        "checkedAt": "2026-12-10T06:11:27.939Z",
         "listed": 1,
         "shipIds": [
           "1971"
@@ -7933,7 +8036,7 @@
       {
         "host": "seamanho.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:35.059Z",
+        "checkedAt": "2026-12-10T06:11:29.477Z",
         "listed": 1,
         "shipIds": [
           "512"
@@ -7942,7 +8045,7 @@
       {
         "host": "princeho.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:36.346Z",
+        "checkedAt": "2026-12-10T06:11:31.042Z",
         "listed": 1,
         "shipIds": [
           "320"
@@ -7951,7 +8054,7 @@
       {
         "host": "goldroger.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:37.613Z",
+        "checkedAt": "2026-12-10T06:11:32.040Z",
         "listed": 1,
         "shipIds": [
           "1773"
@@ -7960,7 +8063,7 @@
       {
         "host": "cjh.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:25.004Z",
+        "checkedAt": "2026-12-10T06:11:33.592Z",
         "listed": 2,
         "shipIds": [
           "344",
@@ -7970,7 +8073,7 @@
       {
         "host": "marineho.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:18:43.517Z",
+        "checkedAt": "2026-12-10T06:11:35.223Z",
         "listed": 4,
         "shipIds": [
           "1330",
@@ -7982,30 +8085,30 @@
       {
         "host": "nature.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T02:08:43.771Z",
-        "listed": 2,
+        "checkedAt": "2026-12-10T06:11:36.952Z",
+        "listed": 1,
         "shipIds": [
-          "698",
-          "64"
+          "698"
         ]
       },
       {
         "host": "homerun.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T03:04:20.438Z",
-        "listed": 5,
+        "checkedAt": "2026-12-10T06:11:38.656Z",
+        "listed": 6,
         "shipIds": [
           "2311",
           "1253",
           "2312",
           "2021",
-          "155"
+          "155",
+          "487"
         ]
       },
       {
         "host": "bluestar.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:29.761Z",
+        "checkedAt": "2026-12-10T06:11:40.496Z",
         "listed": 1,
         "shipIds": [
           "937"
@@ -8014,17 +8117,16 @@
       {
         "host": "pointfishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:31.295Z",
-        "listed": 2,
+        "checkedAt": "2026-12-10T06:11:41.740Z",
+        "listed": 1,
         "shipIds": [
-          "2188",
           "959"
         ]
       },
       {
         "host": "live.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:33.179Z",
+        "checkedAt": "2026-12-10T06:11:43.388Z",
         "listed": 1,
         "shipIds": [
           "946"
@@ -8033,7 +8135,7 @@
       {
         "host": "town.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:34.994Z",
+        "checkedAt": "2026-12-10T06:11:44.722Z",
         "listed": 1,
         "shipIds": [
           "350"
@@ -8042,7 +8144,7 @@
       {
         "host": "namyoung.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:36.850Z",
+        "checkedAt": "2026-12-10T06:11:46.415Z",
         "listed": 1,
         "shipIds": [
           "758"
@@ -8051,7 +8153,7 @@
       {
         "host": "hifish.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:38.186Z",
+        "checkedAt": "2026-12-10T06:11:47.957Z",
         "listed": 1,
         "shipIds": [
           "2374"
@@ -8060,7 +8162,7 @@
       {
         "host": "alice.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:39.611Z",
+        "checkedAt": "2026-12-10T06:11:49.563Z",
         "listed": 1,
         "shipIds": [
           "655"
@@ -8069,7 +8171,7 @@
       {
         "host": "k1f.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:41.423Z",
+        "checkedAt": "2026-12-10T06:11:50.743Z",
         "listed": 2,
         "shipIds": [
           "703",
@@ -8079,7 +8181,7 @@
       {
         "host": "glutton.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:43.254Z",
+        "checkedAt": "2026-12-10T06:11:52.353Z",
         "listed": 2,
         "shipIds": [
           "405",
@@ -8089,7 +8191,7 @@
       {
         "host": "hitfleet.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:44.909Z",
+        "checkedAt": "2026-12-10T06:11:53.793Z",
         "listed": 7,
         "shipIds": [
           "1797",
@@ -8104,7 +8206,7 @@
       {
         "host": "daon.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:46.776Z",
+        "checkedAt": "2026-12-10T06:11:55.740Z",
         "listed": 3,
         "shipIds": [
           "563",
@@ -8115,7 +8217,7 @@
       {
         "host": "master.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:48.617Z",
+        "checkedAt": "2026-12-10T06:11:57.357Z",
         "listed": 1,
         "shipIds": [
           "440"
@@ -8124,7 +8226,7 @@
       {
         "host": "ksnaksi.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T03:04:23.881Z",
+        "checkedAt": "2026-12-10T06:11:58.583Z",
         "listed": 2,
         "shipIds": [
           "2110",
@@ -8134,7 +8236,7 @@
       {
         "host": "hookstar.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:51.427Z",
+        "checkedAt": "2026-12-10T06:11:59.825Z",
         "listed": 1,
         "shipIds": [
           "1636"
@@ -8143,7 +8245,7 @@
       {
         "host": "signature.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:52.829Z",
+        "checkedAt": "2026-12-10T06:12:01.526Z",
         "listed": 1,
         "shipIds": [
           "1033"
@@ -8152,7 +8254,7 @@
       {
         "host": "inhaefishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:54.619Z",
+        "checkedAt": "2026-12-10T06:12:03.176Z",
         "listed": 1,
         "shipIds": [
           "1645"
@@ -8161,7 +8263,7 @@
       {
         "host": "jayeonho.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:56.404Z",
+        "checkedAt": "2026-12-10T06:12:04.777Z",
         "listed": 1,
         "shipIds": [
           "2533"
@@ -8170,7 +8272,7 @@
       {
         "host": "smgfishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:30:58.272Z",
+        "checkedAt": "2026-12-10T06:12:06.323Z",
         "listed": 3,
         "shipIds": [
           "2442",
@@ -8181,7 +8283,7 @@
       {
         "host": "taepyoung.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-26T05:31:00.072Z",
+        "checkedAt": "2026-12-10T06:12:07.942Z",
         "listed": 1,
         "shipIds": [
           "1394"
@@ -8190,7 +8292,7 @@
       {
         "host": "chf.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:08.980Z",
         "listed": 4,
         "shipIds": [
           "2525",
@@ -8202,7 +8304,7 @@
       {
         "host": "blackdragon.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:10.128Z",
         "listed": 2,
         "shipIds": [
           "1391",
@@ -8212,7 +8314,7 @@
       {
         "host": "specialdream.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:11.239Z",
         "listed": 8,
         "shipIds": [
           "870",
@@ -8228,7 +8330,7 @@
       {
         "host": "yongyong.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:12.378Z",
         "listed": 5,
         "shipIds": [
           "1391",
@@ -8241,17 +8343,16 @@
       {
         "host": "sungbin.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
-        "listed": 2,
+        "checkedAt": "2026-12-10T06:12:13.726Z",
+        "listed": 1,
         "shipIds": [
-          "1828",
           "1119"
         ]
       },
       {
         "host": "2pro.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:15.522Z",
         "listed": 2,
         "shipIds": [
           "1954",
@@ -8261,7 +8362,7 @@
       {
         "host": "happydream.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:17.171Z",
         "listed": 2,
         "shipIds": [
           "995",
@@ -8271,17 +8372,16 @@
       {
         "host": "cyfishing.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
-        "listed": 2,
+        "checkedAt": "2026-12-10T06:12:18.799Z",
+        "listed": 1,
         "shipIds": [
-          "1427",
-          "2450"
+          "1427"
         ]
       },
       {
         "host": "manjinstar.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:19.807Z",
         "listed": 2,
         "shipIds": [
           "1004",
@@ -8291,7 +8391,7 @@
       {
         "host": "newstar.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T02:24:28.233Z",
+        "checkedAt": "2026-12-10T06:12:21.487Z",
         "listed": 2,
         "shipIds": [
           "2509",
@@ -8301,7 +8401,7 @@
       {
         "host": "ysoceanstar.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T06:01:58.375Z",
+        "checkedAt": "2026-12-10T06:12:22.573Z",
         "listed": 3,
         "shipIds": [
           "602",
@@ -8312,7 +8412,7 @@
       {
         "host": "redfox.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T06:01:58.375Z",
+        "checkedAt": "2026-12-10T06:12:23.639Z",
         "listed": 3,
         "shipIds": [
           "352",
@@ -8323,7 +8423,7 @@
       {
         "host": "juliana.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T06:01:58.375Z",
+        "checkedAt": "2026-12-10T06:12:25.247Z",
         "listed": 1,
         "shipIds": [
           "368"
@@ -8332,7 +8432,7 @@
       {
         "host": "paragon.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T06:01:58.375Z",
+        "checkedAt": "2026-12-10T06:12:26.800Z",
         "listed": 1,
         "shipIds": [
           "960"
@@ -8341,7 +8441,7 @@
       {
         "host": "dolpung.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T06:01:58.375Z",
+        "checkedAt": "2026-12-10T06:12:28.583Z",
         "listed": 1,
         "shipIds": [
           "725"
@@ -8350,7 +8450,7 @@
       {
         "host": "kingkong.sunsang24.com",
         "status": "OK",
-        "checkedAt": "2026-10-28T06:01:58.375Z",
+        "checkedAt": "2026-12-10T06:12:29.812Z",
         "listed": 1,
         "shipIds": [
           "1121"

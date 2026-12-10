@@ -1,9 +1,7 @@
 import { type AppState, type Filter, type Observation, type SpeciesSelection } from './models';
-import { orderedBoats, tierFor, matchesTier } from './tierStore';
+import { eligibleBoats } from './tierQuery';
 import { eventStatus } from './availabilityStore';
 import { eventSpecies, matchesSpecies, speciesFilterKey, speciesLabel } from './species';
-import { matchesRegion } from './regions';
-import {matchesPlatform} from './platforms';
 
 export interface MonthQuery { month:string; requiredPeople:number; tier:Filter; search:string; matchingOnly:boolean; species?:SpeciesSelection; excludedSpeciesKeys?:string[] }
 export function validateQuery(query:MonthQuery):void {
@@ -13,8 +11,7 @@ export function validateQuery(query:MonthQuery):void {
 export function queryMonth(state:AppState, query:MonthQuery, now=Date.now()) {
   validateQuery(query);
   const context={...state,month:query.month,requiredPeople:query.requiredPeople};
-  const selected=new Set(state.selectedUids);
-  const boats=orderedBoats(state).filter(b=>selected.has(b.uid) && matchesPlatform(b,state.selectedPlatform) && matchesRegion(b,state.selectedRegion) && matchesTier(tierFor(state,b.uid),query.tier));
+  const boats=eligibleBoats(state,query.tier);
   const ids=new Set(boats.map(b=>b.uid)), order=new Map(boats.map((b,i)=>[b.uid,i]));
   const boatById=new Map(boats.map(b=>[b.uid,b]));
   const search=query.search.trim().toLocaleLowerCase();

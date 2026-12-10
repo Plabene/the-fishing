@@ -5,6 +5,9 @@ import {vesselFetch} from './vesselFetch';
 import {emptyState} from '../src/models';
 import {loadState,saveState} from '../src/availabilityStore';
 
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('new queries clear old seats, display 4 to 0 changes, and do not show old availability after failure or month change',async()=>{
   const state=emptyState();state.month='2026-10';
   const boat={uid:'9988',name:'실시간 시험호',port:'항구',url:'https://thefishing.kr/reservation/list.php?uid=9988'};

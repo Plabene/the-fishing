@@ -6,6 +6,9 @@ import {emptyState} from '../src/models';
 import {saveState,loadState} from '../src/availabilityStore';
 import {defaultFleet} from '../src/defaultFleet';
 
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('platform selector scopes both live sources, integrated calendar keeps names without tags, and month refreshes',async()=>{
   const state=emptyState();state.month='2026-10';state.boats=[{uid:'9987',name:'기존 더피싱 시험호',port:'',url:'https://thefishing.kr/reservation/list.php?uid=9987'},defaultFleet().boats.find(b=>b.uid==='sunsang24:ship:698')!];state.selectedUids=state.boats.map(b=>b.uid);state.tiers.other=[...state.selectedUids];await saveState(state);
   document.body.innerHTML='<div id="app"></div>';localStorage.clear();

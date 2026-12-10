@@ -16,7 +16,7 @@ import { loadState, saveState,backupPreferences,previousPreferences,StorageConfl
 import {applyPublishedPreferences,PUBLISHED_PREFERENCES_VERSION,PUBLISHED_PREFERENCES_COUNTS} from './publishedPreferences';
 import {bookingAlias} from './bookingAliases';
 import { orderedBoats, moveBoat, removeBoat, tierFor, matchesTier, readTierFilter, tierFilterLabel, toggleTierFilter } from './tierStore';
-import {tierQueryState,tierQueryBoats} from './tierQuery';
+import {tierQueryState,tierQueryBoats,fleetQueryState} from './tierQuery';
 import {tierVisibility} from './tierVisibility';
 import {speciesOptions} from './species';
 import {installFilterPanels,finishFilterPanels,type QueryOutcome} from './filterPanels';
@@ -85,7 +85,10 @@ const say = (value: string) => { $('#message').textContent = value;liveStatus.sa
 let search=''; // Result-only text filter; never part of source request membership.
 const savedMode=()=> $<HTMLSelectElement>('#query-mode').value==='saved';
 const progress=new QueryProgress($('#query-monitor'));
-const active = () => tierQueryState(demo ? {...fixtureState(state.month),requiredPeople:state.requiredPeople,selectedSpecies:state.selectedSpecies,excludedSpeciesKeys:state.excludedSpeciesKeys,tideDays:state.tideDays,selectedRegion:state.selectedRegion} : savedMode() ? state : freshQueryView(livePreview || state,liveMonth,liveRows));
+const active = () => {
+  const view=demo ? {...fixtureState(state.month),requiredPeople:state.requiredPeople,selectedSpecies:state.selectedSpecies,excludedSpeciesKeys:state.excludedSpeciesKeys,tideDays:state.tideDays,selectedRegion:state.selectedRegion} : savedMode() ? state : freshQueryView(livePreview || state,liveMonth,liveRows);
+  return tier==='sunsang-fleet' ? fleetQueryState(view) : tierQueryState(view);
+};
 let tideTimer:ReturnType<typeof setTimeout>|undefined;
 const tideLoader=new TideAutoLoad((station,month,signal)=>readTideMonth(configuredApi,month,signal,undefined,station),async(days,signal)=>{
   // Use the latest personal state, never the snapshot from before an asynchronous request.
@@ -113,7 +116,7 @@ async function commit(candidate: AppState, message: string): Promise<boolean> {
   finally { setBusy(false); render();restoreFocus(); }
 }
 function chooseDay(day: string,keyboard=false) { selectedDay = day; const shown=active(),result=queryMonth(shown,{month:shown.month,requiredPeople:shown.requiredPeople,tier,search,matchingOnly});renderCalendar($('#calendar'), shown, tier, search, day, chooseDay,matchingOnly,result); renderDay($('#day-view'), shown, day, tier, search,matchingOnly,result);revealSelectedDay(root,keyboard); }
-function fleetVisible() {return (fleetSort==='name'?alphabeticFleet(state.boats):uniqueFleet(orderedBoats(state))).filter(b=>matchesPlatform(b,state.selectedPlatform) && matchesRegion(b,state.selectedRegion) && `${b.name} ${b.uid} ${b.port} ${regionLabel(b)} ${locationDescription(b)}`.toLowerCase().includes(fleetSearch.toLowerCase()));}
+function fleetVisible() {return (fleetSort==='name'?alphabeticFleet(state.boats):uniqueFleet(orderedBoats(state))).filter(b=>matchesPlatform(b,tier==='sunsang-fleet'?'sunsang24':state.selectedPlatform) && matchesRegion(b,state.selectedRegion) && `${b.name} ${b.uid} ${b.port} ${regionLabel(b)} ${locationDescription(b)}`.toLowerCase().includes(fleetSearch.toLowerCase()));}
 function renderFleet() {
   const target = $('#boats'),restoreFocus=retainDisclosureUi(target,()=>$('#fleet-search')),fragment=document.createDocumentFragment();
   const boats = fleetVisible();
@@ -177,19 +180,25 @@ function renderResults(shown:AppState,result=queryMonth(shown,{month:shown.month
 function render() {
   const restoreFocus=retainFocus(root);
   refreshRecovery();
-  tier=readTierFilter(state.selectedTiers);
+  tier=demo && state.selectedTiers==='sunsang-fleet' ? 'all' : readTierFilter(state.selectedTiers);
+  const allSunsang=tier==='sunsang-fleet';
   const shown = active(), result = queryMonth(shown,{month:shown.month,requiredPeople:shown.requiredPeople,tier,search,matchingOnly}), records=result.events;
-  const counts=platformCounts(state.boats.filter(b=>matchesRegion(b,state.selectedRegion))),allCounts=platformCounts(state.boats);
-  for(const button of $('#platform-filter').querySelectorAll<HTMLButtonElement>('button')) {const platform=readPlatform(button.dataset.platform);button.textContent=`${PLATFORM_LABELS[platform]} ${counts[platform]}`;button.title=`선택 지역 ${counts[platform]}개 · 전국 보유 목록 ${allCounts[platform]}개`;button.setAttribute('aria-pressed',String(platform===(state.selectedPlatform || 'all')));}
+  const catalogBoats=allSunsang?[...state.boats.filter(b=>boatPlatform(b)!=='sunsang24'),...shown.boats]:state.boats;
+  const counts=platformCounts(catalogBoats.filter(b=>matchesRegion(b,state.selectedRegion))),allCounts=platformCounts(catalogBoats);
+  for(const button of $('#platform-filter').querySelectorAll<HTMLButtonElement>('button')) {const platform=readPlatform(button.dataset.platform);button.textContent=`${PLATFORM_LABELS[platform]} ${counts[platform]}`;button.title=`선택 지역 ${counts[platform]}개 · 전국 보유 목록 ${allCounts[platform]}개`;button.setAttribute('aria-pressed',String(platform===(shown.selectedPlatform || 'all')));}
   // Keep region controls and keyboard focus when only dates, tides or results change.
   // Storage saves clone the state, so compare values instead of object identity.
-  const regionKey=JSON.stringify([state.boats,state.selectedRegion]);
+  const regionBoats=allSunsang?shown.boats:state.boats;
+  const regionKey=JSON.stringify([regionBoats,state.selectedRegion]);
   if(lastRegionKey!==regionKey) {
-    renderRegionFilter($('#region-filter'),state.boats,state.selectedRegion,selectedRegion=>{resultLimit=50;void commit({...state,selectedRegion},`${regionSummary(selectedRegion)} 지역을 적용했습니다. 조회 버튼을 누르면 해당 지역 선박만 새로 조회합니다.`);});
+    renderRegionFilter($('#region-filter'),regionBoats,state.selectedRegion,selectedRegion=>{resultLimit=50;void commit({...state,selectedRegion},`${regionSummary(selectedRegion)} 지역을 적용했습니다. 조회 버튼을 누르면 해당 지역 선박만 새로 조회합니다.`);});
     lastRegionKey=regionKey;
   }
   const targets=tierQueryBoats(state,tier),targetCounts=platformCounts(targets);
-  $('#query-target').textContent=`등록 티어 중 ${targets.length}척 조회 대상`;
+  const linkedTargets=allSunsang?targets.filter(b=>publicRouteForBoat(b.uid)).length:0;
+  $('#query-target').textContent=allSunsang
+    ? `선상24 보유 목록 · 지역 내 ${targets.length}척 · 예약표 연결 ${linkedTargets}척${linkedTargets<targets.length?` · 미연동 ${targets.length-linkedTargets}척`:''}. 전국 전체 목록은 확인되지 않았습니다.`
+    : `등록 티어 중 ${targets.length}척 조회 대상`;
   const visibility=tierVisibility(tierQueryState(state),tier);
   $('#tier-saved-counts').textContent=`내 선박 · 저장 티어 ${visibility.total}척 · ${TIERS.map(t=>`${LABELS[t]} ${visibility.counts[t]}`).join(' / ')}`;
   const hiddenReasons=[visibility.unselected?`선박 선택 해제 ${visibility.unselected}척`:'',visibility.excludedTier?`티어 필터 제외 ${visibility.excludedTier}척`:'',visibility.excludedLocation?`지역·플랫폼 제외 ${visibility.excludedLocation}척`:'',visibility.missingBoat?`선박 정보 없음 ${visibility.missingBoat}척`:''].filter(Boolean);
@@ -216,7 +225,7 @@ function render() {
   $('#published-preferences-status').textContent=`제공한 기본 분류 · ${TIERS.map(t=>`${LABELS[t]} ${PUBLISHED_PREFERENCES_COUNTS[t]}척`).join(' / ')} · 이후 개인 수정은 유지됩니다.`;
   $('#reservation-filter-summary').textContent=regionSummary(state.selectedRegion);
   $('#region-toggle').classList.toggle('has-selection',regionSummary(state.selectedRegion)!=='전체 지역');
-  $('#tier-selection-summary').textContent=`티어 · ${tier==='all'?'전체':tierFilterLabel(tier)}`;
+  $('#tier-selection-summary').textContent=allSunsang?tierFilterLabel(tier):`티어 · ${tierFilterLabel(tier)}`;
   const restoreStatus=retainDisclosureUi($('#query-status'),()=>$('#booking-heading'));
   $('#query-status').replaceChildren();
   const fresh=(shown.monthChecks || []).filter(c=>c.month===shown.month && (c.source==='direct' || c.source==='api') && Date.now()-Date.parse(c.observedAt)<600000 && result.boats.some(b=>b.uid===c.uid)).length;
@@ -236,16 +245,25 @@ function render() {
   $('#demo-banner').hidden = !demo; $('#demo').textContent = demo ? '실제 조회 자료로 돌아가기' : '예시 둘러보기'; $('#fleet-section').hidden = demo;$('#manage-tier-boats').hidden=demo;
   $('#tabs').replaceChildren();
   const allTiers=TIERS.every(t=>matchesTier(t,tier));
-  for (const t of ['all', ...TIERS, 'none'] as const) {
-    const checked=t==='all'?allTiers:t==='none'?Array.isArray(tier)&&!tier.length:!allTiers && matchesTier(t,tier);
-    const b=el('button',`${checked?'✓ ':''}${t==='none'?'해제':LABELS[t]}`);b.type='button';b.dataset.tier=t;b.setAttribute('aria-pressed',String(checked));b.setAttribute('aria-label',t==='all'?'모든 티어 조회':t==='none'?'조회할 티어 선택 해제':`${LABELS[t]} ${allTiers?'조회 시작':'조회 선택'} · 기기 저장 ${visibility.counts[t]}척`);
-    b.addEventListener('click',()=>{void commit({...state,selectedTiers:toggleTierFilter(tier,t)},'조회할 티어를 변경했습니다. 선박에 지정한 티어는 유지합니다.');});$('#tabs').append(b);
+  for (const t of ['all', ...TIERS, 'none', 'sunsang-fleet'] as const) {
+    if(demo && t==='sunsang-fleet') continue;
+    const checked=t==='sunsang-fleet'?allSunsang:t==='all'?allTiers:t==='none'?Array.isArray(tier)&&!tier.length:!allTiers && matchesTier(t,tier);
+    const label=t==='sunsang-fleet'?'전체선박 · 선상24':t==='none'?'해제':LABELS[t];
+    const b=el('button',`${checked?'✓ ':''}${label}`);b.type='button';b.dataset.tier=t;
+    b.setAttribute('aria-pressed',String(checked));
+    if(t==='sunsang-fleet') b.setAttribute('aria-describedby','query-target');
+    else b.setAttribute('aria-label',t==='all'?'모든 티어 조회':t==='none'?'조회할 티어 선택 해제':`${LABELS[t]} ${allTiers?'조회 시작':'조회 선택'} · 기기 저장 ${visibility.counts[t]}척`);
+    b.addEventListener('click',()=>{
+      resultLimit=50;
+      void commit({...state,selectedTiers:toggleTierFilter(tier,t)},t==='sunsang-fleet'?'선상24 보유 목록을 조회 범위로 선택했습니다.':'조회할 티어를 변경했습니다. 선박에 지정한 티어는 유지합니다.');
+    });
+    $('#tabs').append(b);
   }
   $('#source-access').hidden = demo;
-  renderSourceAccess($('#source-access'), tierQueryState(state), sourceBoat, value => { sourceBoat=value; render(); });
+  renderSourceAccess($('#source-access'), allSunsang?shown:tierQueryState(state), sourceBoat, value => { sourceBoat=value; render(); });
   renderResults(shown,result);
   // Saves clone state. Compare fleet values so a month/tide change doesn't rebuild every row.
-  const fleetKey=JSON.stringify([state.boats,state.tiers,state.selectedUids,state.selectedRegion,state.selectedPlatform,fleetSort]);
+  const fleetKey=JSON.stringify([state.boats,state.tiers,state.selectedUids,state.selectedRegion,state.selectedPlatform,allSunsang,fleetSort]);
   if(lastFleetKey!==fleetKey) {renderFleet();lastFleetKey=fleetKey;}
   connection();if(busy) setBusy(true);restoreFocus();
 }
@@ -270,11 +288,12 @@ $('#query-form').addEventListener('submit',async event=>{
   const candidate={...state,month,requiredPeople}; resultLimit=50;if(!selectedDay.startsWith(month)) selectedDay=`${month}-01`;
   if(demo || $<HTMLSelectElement>('#query-mode').value==='saved') {if(await commit(candidate,'저장된 월별 자료를 조건 검색했습니다.')) finishFilterPanels(root,queryMonth(active(),{month,requiredPeople,tier,search,matchingOnly}).events.length?'success':'empty');else finishFilterPanels(root,'error');return;}
   const boats=tierQueryBoats(candidate,tier);
-  if(!boats.length) {querySession={...beginQuerySession(candidate,tier,'error'),issue:'scope'};render();finishFilterPanels(root,'error','scope');say('선택한 지역·티어에 조회할 선박이 없습니다. 티어 선박 관리에서 티어를 등록하거나 지역·티어 조건을 변경하세요.');return;}
+  const allSunsang=tier==='sunsang-fleet';
+  if(!boats.length) {querySession={...beginQuerySession(candidate,tier,'error'),issue:'scope'};render();finishFilterPanels(root,'error','scope');say(allSunsang?'선택한 지역의 선상24 보유 목록이 비어 있습니다. 지역 조건을 변경하세요.':'선택한 지역·티어에 조회할 선박이 없습니다. 티어 선박 관리에서 티어를 등록하거나 지역·티어 조건을 변경하세요.');return;}
   liveRows=[];liveMonth=month;queryBoats=boats;querySession=null;progress.reset();delete $('#query-monitor').dataset.scope;render();
   if(!navigator.onLine) {querySession={...beginQuerySession(candidate,tier,'error'),issue:'offline',message:'오프라인입니다. 현재 잔여석을 확인할 수 없습니다. 연결 후 다시 조회하세요.'};render();finishFilterPanels(root,'error','offline');say(querySession.message!);return;}
   const useApi=$<HTMLSelectElement>('#query-mode').value==='api';
-  if(useApi && !configuredApi) {querySession={...beginQuerySession(candidate,tier,'error'),issue:'api',message:'조회 API를 먼저 연결하세요. API 주소를 입력하고 연결 확인 및 저장을 누르세요.'};render();finishFilterPanels(root,'error','api');say(querySession.message!);$<HTMLDetailsElement>('#api-settings').open=true;$<HTMLInputElement>('#api-url').focus();return;}
+  if((useApi || allSunsang) && !configuredApi) {querySession={...beginQuerySession(candidate,tier,'error'),issue:'api',message:'조회 API를 먼저 연결하세요. API 주소를 입력하고 연결 확인 및 저장을 누르세요.'};render();finishFilterPanels(root,'error','api');say(querySession.message!);$<HTMLDetailsElement>('#api-settings').open=true;$<HTMLInputElement>('#api-url').focus();return;}
   const provider=new IntegratedProvider(useApi ? apiProvider:directProvider,new Sunsang24PublicApi(configuredApi));
   const restoreQueryFocus=retainFocus(root,()=>$('#query-submit'));
   const started=performance.now();
@@ -284,26 +303,36 @@ $('#query-form').addEventListener('submit',async event=>{
   $('#live-progress').textContent=`${boats.length}척 조회 시작 · 완료된 선박부터 달력에 표시합니다.`;
   liveStatus.say(`${month} · ${boats.length}척 실시간 조회를 시작합니다.`);
   const applied=new Set<string>(),preview=createLivePreview(candidate,month),pendingPreview:LiveRow[]=[];
+  const deadline=allSunsang?AbortSignal.timeout(120000):null;
+  const signal=deadline?AbortSignal.any([liveController.signal,deadline]):liveController.signal;
   let previewTimer:ReturnType<typeof setTimeout>|undefined,lastPaint=-Infinity,queryOutcome:QueryOutcome='error';
-  const paint=()=>{previewTimer=undefined;if(livePreview) {livePreview=preview.append(pendingPreview.splice(0));renderResults(active());lastPaint=performance.now();}};
+  const paint=()=>{
+    previewTimer=undefined;
+    if(!livePreview) return;
+    livePreview=preview.append(pendingPreview.splice(0));
+    renderPlatformResults();
+    renderResults(active());
+    lastPaint=performance.now();
+  };
   try {
-    const result=await collectMonth(provider,boats,month,liveController.signal,(rows,total)=>{
+    const result=await collectMonth(provider,boats,month,signal,(rows,total)=>{
       liveRows=rows;progress.update(rows.length,rows.filter(row=>row.result.status==='ALLOWED_READABLE').length);const delta=rows.filter(row=>!applied.has(row.boat.uid)),last=delta.at(-1)!;
-      renderPlatformResults();
       for(const row of delta) applied.add(row.boat.uid);
       pendingPreview.push(...delta);
       $('#live-progress').textContent=`${rows.length}/${total}척 확인 · ${last.boat.name} · 달력에 순차 반영 중`;
       liveStatus.progress(`${total}척 중 ${rows.length}척 응답 · 성공 ${rows.filter(row=>row.result.status==='ALLOWED_READABLE').length}척`);
       // Dispatch the next request before DOM work; fast responses share one paint.
       if(!previewTimer) previewTimer=setTimeout(paint,Math.max(0,250-(performance.now()-lastPaint)));
-    },useApi ? {perPlatform:3}:1);
+    },allSunsang ? {perPlatform:3,groupBy:boat=>publicRouteForBoat(boat.uid)?.host || ''}:useApi ? {perPlatform:3}:1);
     if(previewTimer) clearTimeout(previewTimer);
     const updated=applyLiveResults(candidate,month,result.rows); await saveState(updated);state=updated;undoState=null;$('#undo').hidden=true;
     const ok=result.rows.filter(r=>r.result.status==='ALLOWED_READABLE').length, failed=result.rows.length-ok, unattempted=result.total-result.rows.length;
+    const timedOut=!!deadline?.aborted && result.cancelled && !liveController.signal.aborted;
     const complete=!result.cancelled && !result.stopped && !failed && !unattempted;
-    queryOutcome=complete ? queryMonth(tierQueryState(updated),{month,requiredPeople,tier,search,matchingOnly}).events.length?'success':'empty':result.cancelled?'cancelled':ok?'partial':'error';
+    queryOutcome=complete ? queryMonth(tierQueryState(updated),{month,requiredPeople,tier,search,matchingOnly}).events.length?'success':'empty':result.cancelled && !timedOut?'cancelled':ok?'partial':'error';
     querySession={...requestSession,outcome:queryOutcome,counts:requestCounts(boats,result.rows)};
-    const outcome=result.cancelled ? '조회 취소' : result.stopped ? '조회 중단' : failed || unattempted ? ok?'조회 일부 완료':'조회 실패':'조회 완료';progress.finish(outcome);
+    const outcome=timedOut?'조회 시간 한도 도달':result.cancelled?'조회 취소':result.stopped?'조회 중단':failed || unattempted?ok?'조회 일부 완료':'조회 실패':'조회 완료';
+    progress.finish(outcome);
     const status=`${outcome} · 성공 ${ok}척 · 실패/미지원 ${failed}척 · 미조회 ${unattempted}척 · ${((performance.now()-started)/1000).toFixed(1)}초`;
     $('#live-progress').textContent=status; say(status+' · 이번에 확인한 잔여석만 표시합니다.');
   } catch(error) {const counts=requestCounts(queryBoats,liveRows);liveRows=[];queryOutcome='error';querySession={...requestSession,outcome:'error',issue:'storage',counts,message:'조회 결과를 기기에 반영하지 못했습니다. 이전 잔여석은 표시하지 않습니다. 다시 조회하세요.'};progress.finish('조회 실패');$('#live-progress').textContent='최신 잔여석을 반영하지 못했습니다. 다시 조회하세요.';say(`조회 결과를 반영하지 못했습니다. ${error instanceof Error ? error.message : '다시 조회하세요.'}`);}
@@ -369,7 +398,13 @@ $<HTMLInputElement>('#people').addEventListener('change',event=>{
 });
 $<HTMLInputElement>('#month').addEventListener('change', e => { void setMonth((e.currentTarget as HTMLInputElement).value); });
 for (const [id, offset] of [['prev', -1], ['next', 1]] as const) $('#' + id).addEventListener('click', () => { const [y, m] = state.month.split('-').map(Number); void setMonth(new Date(Date.UTC(y, m - 1 + offset)).toISOString().slice(0, 7)); });
-$('#platform-filter').addEventListener('click',event=>{const button=(event.target as HTMLElement).closest<HTMLButtonElement>('button[data-platform]');if(!button || busy) return;const selectedPlatform=readPlatform(button.dataset.platform);resultLimit=50;void commit({...state,selectedPlatform},`${PLATFORM_LABELS[selectedPlatform]} 선박과 조회 결과를 표시합니다. 추가 수집은 하지 않습니다.`);});
+$('#platform-filter').addEventListener('click',event=>{
+  const button=(event.target as HTMLElement).closest<HTMLButtonElement>('button[data-platform]');if(!button || busy) return;
+  const selectedPlatform=readPlatform(button.dataset.platform);
+  if(tier==='sunsang-fleet' && selectedPlatform==='sunsang24') return;
+  resultLimit=50;
+  void commit({...state,selectedPlatform,selectedTiers:tier==='sunsang-fleet'?'all':state.selectedTiers},`${PLATFORM_LABELS[selectedPlatform]} 선박과 조회 결과를 표시합니다. 추가 수집은 하지 않습니다.`);
+});
 $<HTMLSelectElement>('#fleet-sort').addEventListener('change',event=>{fleetSort=(event.currentTarget as HTMLSelectElement).value;renderFleet();});
 $<HTMLInputElement>('#fleet-search').addEventListener('input', e => { fleetSearch = (e.currentTarget as HTMLInputElement).value.trim(); renderFleet(); });
 let formReturnKey='';

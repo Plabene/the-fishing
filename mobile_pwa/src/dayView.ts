@@ -1,13 +1,14 @@
 import { LABELS, TIERS, reservationLink, type AppState, type DisplayStatus, type Filter } from './models';
 import { eventStatus } from './availabilityStore';
 import { visibleEvents } from './calendarView';
-import { orderedBoats, tierFor, matchesTier } from './tierStore';
+import { orderedBoats, tierFor, assignedTier } from './tierStore';
+import {eligibleBoats} from './tierQuery';
 import { speciesBadge, tripDescription } from './species';
 import type { queryMonth } from './monthlyQuery';
 import { regionalTideMonth } from './tideRegion';
 import { renderDayTide } from './tideView';
-import {matchesRegion,regionLabel} from './regions';
-import {matchesPlatform,platformBadge} from './platforms';
+import {regionLabel} from './regions';
+import {platformBadge} from './platforms';
 import {calendarStatus} from './calendarStatus';
 import {retainDisclosureUi} from './uiFocus';
 
@@ -32,13 +33,15 @@ export function renderDay(target: HTMLElement, state: AppState, day: string, tie
     const copy:Record<string,string>={unqueried:'조회 전입니다. 조회하기를 눌러 이 월의 잔여석을 확인하세요.',failed:'조회에 실패한 선박이 있습니다. 다시 조회하거나 공식 페이지를 확인하세요.',filtered:'선택 조건에 맞는 일정이 없습니다. 어종·인원 조건을 확인하세요.',unknown:'잔여석 정보가 미확인입니다. 공식 페이지에서 확인하세요.',stale:'이전 자료입니다. 현재 잔여석은 새로 조회하세요.',unavailable:'확인된 일정 중 인원 조건을 충족하는 일정이 없습니다.'};
     target.append(el('p',`${copy[kind] || '선택한 조건에 맞는 조회 결과가 없습니다.'} 미조회·자료 없음은 예약 마감을 뜻하지 않습니다.`, 'empty'));
   }
-  const order = orderedBoats(state).map(b => b.uid);
-  for (const t of TIERS) {
-    const rows = events.filter(e => tierFor(state, e.uid) === t).sort((a, b) => order.indexOf(a.uid) - order.indexOf(b.uid));
+  const order = new Map(orderedBoats(state).map((b,i) => [b.uid,i]));
+  const boats = new Map(state.boats.map(b=>[b.uid,b]));
+  const eventTier=(uid:string)=>tier==='sunsang-fleet'?assignedTier(state,uid) || 'unassigned':tierFor(state,uid);
+  for (const t of [...TIERS,'unassigned'] as const) {
+    const rows = events.filter(e => eventTier(e.uid)===t).sort((a,b)=>(order.get(a.uid) ?? -1)-(order.get(b.uid) ?? -1));
     if (!rows.length) continue;
-    const group = el('section', '', 'day-group'); group.append(el('h3', `${LABELS[t]} · ${rows.length}건`));
+    const group = el('section', '', 'day-group'); group.append(el('h3', `${t==='unassigned'?'티어 미등록':LABELS[t]} · ${rows.length}건`));
     for (const event of rows) {
-      const boat = state.boats.find(b => b.uid === event.uid); const status = eventStatus(event, state);
+      const boat = boats.get(event.uid); const status = eventStatus(event, state);
       const card = el('article', '', 'event-card'); card.dataset.status = status;
       const heading=el('div','','event-heading');
       heading.append(el('h4',boat?.name || event.uid),el('p',`조회 당시 잔여 ${event.remaining === null ? '미확인' : event.remaining + '석'}`,'seats'));
@@ -58,9 +61,9 @@ export function renderDay(target: HTMLElement, state: AppState, day: string, tie
     }
     target.append(group);
   }
-  const ids = new Set(state.boats.filter(b=>state.selectedUids.includes(b.uid) && matchesPlatform(b,state.selectedPlatform) && matchesRegion(b,state.selectedRegion)).map(b=>b.uid));
-  for (const failure of state.failures.filter(f => f.month === state.month && ids.has(f.uid) && matchesTier(tierFor(state, f.uid),tier))) {
-    target.append(el('p', `${state.boats.find(b => b.uid === failure.uid)?.name || failure.uid} · ${failure.status === 'BLOCKED' ? '접근 제한' : '확인 불가'} · 최근 수집 실패 기록이 있습니다.`, 'notice'));
+  const ids = new Set((result?.boats ?? eligibleBoats(state,tier)).map(b=>b.uid));
+  if(tier!=='sunsang-fleet') for (const failure of state.failures.filter(f => f.month === state.month && ids.has(f.uid))) {
+    target.append(el('p', `${boats.get(failure.uid)?.name || failure.uid} · ${failure.status === 'BLOCKED' ? '접근 제한' : '확인 불가'} · 최근 수집 실패 기록이 있습니다.`, 'notice'));
   }
   const tideDetails=el('details','','day-tide-details');tideDetails.dataset.focusKey=`day-tide:${day}`;tideDetails.append(el('summary','이 날짜의 물때 상세'));
   renderDayTide(tideDetails,day,regionalTideMonth(state,tier));target.append(tideDetails);

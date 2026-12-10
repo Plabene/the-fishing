@@ -38,6 +38,7 @@ main .panel-close { min-height:36px; padding:4px 8px; font-size:12px; background
 .region-controls>#region-reset { min-height:32px; }
 .tier-tabs { grid-template-columns:repeat(6,minmax(0,1fr)); }
 main .tier-tabs button { min-height:40px; padding:4px 2px; }
+main .tier-tabs button[data-tier="sunsang-fleet"] { grid-column:1/-1; }
 .tier-visibility { max-width:620px; margin:4px 0 6px; font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
 .tier-visibility p { margin:3px 0; }
 .tier-visibility summary { cursor:pointer; min-height:32px; padding:6px 0; }

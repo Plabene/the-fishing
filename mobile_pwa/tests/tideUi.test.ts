@@ -6,6 +6,9 @@ import { saveState,loadState } from '../src/availabilityStore';
 import { calculateTideMonth,tideDates,mergeTideDays } from '../src/tides';
 import archive from '../src/data/tideArchive.json';
 import type { AppState } from '../src/models';
+// These fixtures use October 2026. Keep startup month independent of CI date.
+vi.setSystemTime(new Date('2026-10-30T00:00:00Z'));
+
 test('calendar uses saved PC tide data offline, changes months, shows day details and preserves bookings on refresh failure',async()=>{
   vi.spyOn(navigator,'onLine','get').mockReturnValue(false);
   const state=defaultFleet();state.month='2026-10';state.selectedRegion={sea:'서해권',province:'',local:'',port:''};await saveState(state);document.body.innerHTML='<div id="app"></div>';
