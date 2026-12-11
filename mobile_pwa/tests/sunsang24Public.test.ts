@@ -65,6 +65,9 @@ test('known trips survive unavailable and absent seat states without inventing a
   const noSeats=card().replace(/<li class="remain">.*?<\/li>/,'');
   expect(parsePublicMonth(page(noSeats),host,'2026-10',at()).events[0]).toMatchObject({verified:false,remaining:null,reservationStatus:'unknown'});
   expect(parsePublicMonth(page(card('1976','123','2026-10-25','ING',0)),host,'2026-10',at()).events[0]).toMatchObject({remaining:0,reservationStatusLabel:'만석'});
+  const noButton=/<button.*?<\/button>/;
+  expect(parsePublicMonth(page(card('1976','123','2026-10-25','ING',0).replace(noButton,'')),host,'2026-10',at()).events[0]).toMatchObject({remaining:0,verified:true,reservationStatus:'closed',reservationStatusLabel:'잔여 0석'});
+  expect(parsePublicMonth(page(card().replace(noButton,'')),host,'2026-10',at()).events[0]).toMatchObject({remaining:null,verified:false,reservationStatus:'unknown'});
 });
 
 test('calendar retries a transient failure once within its total deadline but never retries 403 or parsing errors',async()=>{
@@ -115,6 +118,51 @@ test('server shares only in-flight homepage reads, refreshes next request/month 
   expect(JSON.stringify([...store.data])).not.toMatch(/remaining|schedule-123|予約|예약자/);
   expect(request.mock.calls.every(([url,init])=>!String(url).includes('api.sunsang24') && init?.cache==='no-store' && init?.redirect==='manual')).toBe(true);
 });
+
+test('server queues distinct months in order and shares a queued read without increasing concurrency',async()=>{
+  const store=new Memory(),starts:string[]=[],releases:Array<()=>void>=[];
+  await store.put(`robots:${host}`,{at:Date.now(),body:'User-agent: *\nAllow: /'});
+  const request=vi.fn<typeof fetch>(input=>new Promise(resolve=>{
+    const stamp=String(input).slice(-6),month=`${stamp.slice(0,4)}-${stamp.slice(4)}`;
+    starts.push(month);
+    releases.push(()=>resolve(response(page(card('1976','123',`${month}-25`),month))));
+  }));
+  const service=new Sunsang24PublicService(store,request);
+  const months=['2027-01','2027-02','2027-03','2027-04','2027-05'];
+  const reads=months.map(month=>service.query('1976',month));
+  expect(service.query('2171',months[3])).toBe(reads[3]);
+  await vi.waitFor(()=>expect(starts).toEqual(months.slice(0,3)));
+  releases[1]();
+  await vi.waitFor(()=>expect(starts).toEqual(months.slice(0,4)));
+  releases[3]();
+  await vi.waitFor(()=>expect(starts).toEqual(months));
+  releases.forEach(release=>release());
+  expect((await Promise.all(reads)).map(result=>result.status)).toEqual(months.map(()=> 'ALLOWED_READABLE'));
+  expect(request).toHaveBeenCalledTimes(5);
+});
+
+test('full and expired queue slots return a retry hint without fetching the origin',async()=>{
+  vi.useFakeTimers();
+  try {
+    const store=new Memory(),request=vi.fn<typeof fetch>(()=>new Promise(()=>{}));
+    const service=new Sunsang24PublicService(store,request);
+    const jobs=Array.from({length:15},(_,i)=>service.query('1976',`202${7+Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}`));
+    expect(await service.query('1976','2028-04')).toMatchObject({status:'API_BUSY',retryAfterMs:1000});
+    await vi.advanceTimersByTimeAsync(15000);
+    for(const result of await Promise.all(jobs.slice(3))) expect(result).toMatchObject({status:'API_BUSY',retryAfterMs:1000});
+    expect(request).toHaveBeenCalledTimes(3);
+  } finally {vi.useRealTimers();}
+});
+
+test.each([{count:120,hosts:{}},{count:12,hosts:{[host]:12}}])('origin quota is enforced and reports its reset time',async counts=>{
+  const store=new Memory(),request=vi.fn<typeof fetch>(),service=new Sunsang24PublicService(store,request);
+  await store.put('publicBudget',{at:Date.now()-5000,...counts});
+  const result=await service.query('1976','2027-07');
+  expect(result).toMatchObject({status:'API_BUSY',stop:false});
+  expect(result.retryAfterMs).toBeGreaterThan(50000);
+  expect(result.retryAfterMs).toBeLessThanOrEqual(55000);
+  expect(request).not.toHaveBeenCalled();
+});
 test('robots denial makes no calendar request; 403 cooldown is isolated to its host',async()=>{
   const denied=vi.fn<typeof fetch>(async()=>response('User-agent: *\nDisallow: /'));
   const policy=await new Sunsang24PublicService(new Memory(),denied).query('1976','2026-10');expect(policy.status).toBe('PERMISSION_DENIED');expect(policy.stop).toBe(false);expect(denied).toHaveBeenCalledTimes(1);
@@ -135,6 +183,32 @@ test('client groups siblings per click, separates month, and rejects absent ship
   expect((await first.readMonth(boat('2299'),'2026-10',signal())).status).toBe('UNVERIFIED');
   const stale=vi.fn<typeof fetch>(async()=>Response.json({...parsePublicMonth(page(),host,'2026-10',at()),cached:true}));
   expect((await new Sunsang24PublicApi('https://fishing.example.workers.dev',stale).readMonth(boat('1976'),'2026-10',signal())).status).toBe('API_UNAVAILABLE');
+});
+
+test('only one shared retry follows a server-issued busy hint, with cancellation during the wait',async()=>{
+  vi.useFakeTimers();
+  try {
+    const busy={status:'API_BUSY',retryAfterMs:1000,events:[],stop:false};
+    const success=parsePublicMonth(page(card()+card('2171','124')),host,'2026-10',at());
+    for(const last of [success,busy]) {
+      const request=vi.fn<typeof fetch>().mockImplementationOnce(async()=>Response.json(busy)).mockImplementation(async()=>Response.json(last));
+      const provider=new Sunsang24PublicApi('https://fishing.example.workers.dev',request);
+      const shared=signal(),reads=['1976','2171'].map(id=>provider.readMonth(boat(id),'2026-10',shared));
+      await vi.advanceTimersByTimeAsync(999);
+      expect(request).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(251);
+      expect((await Promise.all(reads)).map(r=>r.status)).toEqual([last.status,last.status]);
+      expect(request).toHaveBeenCalledTimes(2);
+    }
+    const request=vi.fn<typeof fetch>(async()=>Response.json(busy)),controller=new AbortController();
+    const read=new Sunsang24PublicApi('https://fishing.example.workers.dev',request).readMonth(boat('1976'),'2026-10',controller.signal);
+    const aborted=expect(read).rejects.toMatchObject({name:'AbortError'});
+    await vi.advanceTimersByTimeAsync(500);
+    controller.abort();
+    await vi.advanceTimersByTimeAsync(1000);
+    await aborted;
+    expect(request).toHaveBeenCalledTimes(1);
+  } finally {vi.useRealTimers();}
 });
 test('legacy IDs remain mapped; unresolved names do not trigger any guessed request',async()=>{
   expect(publicRouteForBoat('external:c4ebfacb32593d90a212')?.host).toBe('doublek.sunsang24.com');

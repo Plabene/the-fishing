@@ -5,12 +5,36 @@ import {sunsangListing} from '../platforms';
 import {publicRouteForBoat,SUNSANG_PUBLIC_UNMAPPED} from '../sunsang24PublicRoutes';
 
 const unavailable=(message:string,status:ProviderResult['status']='API_UNAVAILABLE'):ProviderResult=>({status,message,events:[],source:'api',stage:'api',stop:false});
+const REQUEST_TIMEOUT_MS=45000;
+const PAGE_TIMEOUT_MS=75000;
+
+function waitForRetry(ms:number,signal:AbortSignal):Promise<void> {
+  signal.throwIfAborted();
+  return new Promise((resolve,reject)=>{
+    const abort=()=>{clearTimeout(timer);reject(signal.reason);};
+    const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve();},ms);
+    signal.addEventListener('abort',abort,{once:true});
+  });
+}
+
 /** A new instance per query button. Sibling vessels share one fresh homepage response in that run. */
 export class Sunsang24PublicApi implements AvailabilityProvider {
   private pages=new Map<string,Promise<{data:Record<string,unknown>;byShip:Map<string,object[]>}>>();
   constructor(private origin:string,private request:typeof fetch=(...args)=>fetch(...args)) {}
   private async readPage(host:string,shipId:string,month:string,signal:AbortSignal) {
-    const data=await requestJson(this.request,`${apiOrigin(this.origin)}/v1/sunsang24/public-month?ship=${shipId}&month=${month}&fresh=1&host=${host}`,AbortSignal.any([signal,AbortSignal.timeout(30000)])) as Record<string,unknown>;
+    const url=`${apiOrigin(this.origin)}/v1/sunsang24/public-month?ship=${shipId}&month=${month}&fresh=1&host=${host}`;
+    const deadline=Date.now()+PAGE_TIMEOUT_MS;
+    const querySignal=AbortSignal.any([signal,AbortSignal.timeout(PAGE_TIMEOUT_MS)]);
+    const read=async()=>await requestJson(this.request,url,AbortSignal.any([querySignal,AbortSignal.timeout(REQUEST_TIMEOUT_MS)])) as Record<string,unknown>;
+    let data=await read();
+    const wait=data?.retryAfterMs;
+    if(data?.status==='API_BUSY' && typeof wait==='number' && Number.isInteger(wait) && wait>=250 && wait<=60000) {
+      const delay=wait+Math.floor(Math.random()*250);
+      if(Date.now()+delay+1000<deadline) {
+        await waitForRetry(delay,querySignal);
+        data=await read();
+      }
+    }
     const byShip=new Map<string,object[]>();
     if(data?.status==='ALLOWED_READABLE') {
       if(data.host!==host || data.month!==month || !Array.isArray(data.shipIds) || data.shipIds.length>300 || !Array.isArray(data.events) || data.events.length>2000 || data.shipIds.some(id=>typeof id!=='string' || !/^[1-9]\d{0,9}$/.test(id))) throw new Error('요청한 공개 예약표와 응답이 다릅니다.');

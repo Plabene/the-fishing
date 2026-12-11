@@ -15,9 +15,13 @@ type PublicCatalogReply={status:'OK';host:string;observedAt:string;cached:boolea
 
 const AGENT='TheFishingAvailability';
 const UA=`${AGENT}/1.0 (+https://github.com/Plabene/the-fishing)`;
-type PublicResult=ProviderResult & {host?:string;month?:string;shipIds?:string[];shipFailures?:Array<{shipId:string;message:string}>;unpublishedDates?:Array<{shipId:string;date:string}>};
-class SourceFailure extends Error {constructor(message:string,readonly status:ProviderResult['status'],readonly httpStatus?:number) {super(message);}}
+const MAX_ACTIVE_CALENDARS=3;
+const MAX_WAITING_CALENDARS=12;
+const MAX_QUEUE_WAIT_MS=15000;
+type PublicResult=ProviderResult & {host?:string;month?:string;shipIds?:string[];shipFailures?:Array<{shipId:string;message:string}>;unpublishedDates?:Array<{shipId:string;date:string}>;retryAfterMs?:number};
+class SourceFailure extends Error {constructor(message:string,readonly status:ProviderResult['status'],readonly httpStatus?:number,readonly retryAfterMs?:number) {super(message);}}
 const failure=(status:ProviderResult['status'],message:string):PublicResult=>({...apiFailure(status,message),stage:'calendar',stop:false});
+const queueBusy=():PublicResult=>({...failure('API_BUSY','선상24 조회 대기열이 혼잡합니다. 잠시 후 다시 조회하세요.'),retryAfterMs:1000});
 
 /** Port the PC's ship_unit/date/fish/remaining selectors; never read reservation names or memos. */
 export function parsePublicMonth(html:string,host:string,month:string,observedAt:string):PublicResult {
@@ -70,13 +74,15 @@ export function parsePublicMonth(html:string,host:string,month:string,observedAt
     // Closed/cancelled/telephone-only cards can contain capacity and booked counts. They are NOT seats.
     const statusLabel=text(shipping?.textContent) || /^(예약\s*마감|만석|예약\s*불가)(?=\s|$)/.exec(label)?.[1];
     const explicitStatus=scheduleStatus(code,statusLabel);
-    const reservationStatus=explicitStatus==='unknown' && !code && seats && action?.getAttribute('data-ship_status_code')==='ING'?'available':explicitStatus;
-    if(reservationStatus!=='available') remaining=null;
+    const hasBookingAction=action?.getAttribute('data-ship_status_code')==='ING';
+    const explicitZero=explicitStatus==='unknown' && !code && remaining===0 && !hasBookingAction;
+    const reservationStatus=explicitZero?'closed':explicitStatus==='unknown' && !code && seats && hasBookingAction?'available':explicitStatus;
+    if(reservationStatus!=='available' && !explicitZero) remaining=null;
     const trip=text(table.querySelector('.fishspecies #fish')?.textContent) || '출조 정보 미표시';
     const speciesKey=eventSpecies({trip}),time=text(table.querySelector('.shiptime .detail')?.textContent);
     const departure=/^(?:[01]\d|2[0-3]):[0-5]\d/.exec(time)?.[0] || '';
     const event:Observation={id:`sunsang24-schedule-${schedule}`,uid:`sunsang24:ship:${ship}`,date,trip,speciesKey,species:speciesLabel(speciesKey),departure,port:'',price:null,remaining,
-      verified:reservationStatus!=='unknown',reservationStatus,reservationStatusLabel:statusLabel || (remaining===0?'만석':reservationStatus==='available'?'예약가능':'상태 미확인'),
+      verified:reservationStatus!=='unknown',reservationStatus,reservationStatusLabel:statusLabel || (explicitZero?'잔여 0석':remaining===0?'만석':reservationStatus==='available'?'예약가능':'상태 미확인'),
       reservationUrl:`https://www.sunsang24.com/ship/list?ship_no=${ship}&sdate=${date}`,observedAt,source:'api'};
     const previous=seen.get(schedule);
     if(previous) {
@@ -104,6 +110,8 @@ export function parsePublicMonth(html:string,host:string,month:string,observedAt
 /** No persistent seat cache. Only in-flight responses and access policy metadata are shared. */
 export class Sunsang24PublicService {
   private pending=new Map<string,Promise<PublicResult>>();
+  private activeCalendars=0;
+  private waitingCalendars:Array<()=>void>=[];
   private catalogPending=new Map<string,Promise<PublicCatalogReply>>();
   private budgetTail:Promise<unknown>=Promise.resolve();
   constructor(private store:Store,private request:typeof fetch=(...args)=>fetch(...args)) {}
@@ -136,14 +144,34 @@ export class Sunsang24PublicService {
     if(!target || !reviewedPublicHost(target)) return Promise.resolve(failure('UNSUPPORTED_SOURCE',SUNSANG_PUBLIC_UNMAPPED));
     if(!validQuery('1',month)) return Promise.resolve(failure('PARSER_UNSUPPORTED','조회 월을 확인하세요.'));
     const key=`${target}:${month}`,existing=this.pending.get(key);if(existing) return existing;
-    if(this.pending.size>=3) return Promise.resolve(failure('API_BUSY','선상24 조회 서버가 혼잡합니다. 잠시 후 다시 조회하세요.'));
-    const pending=this.read(target,month).finally(()=>this.pending.delete(key));this.pending.set(key,pending);return pending;
+    if(this.waitingCalendars.length>=MAX_WAITING_CALENDARS) return Promise.resolve(queueBusy());
+    const pending=this.readWhenReady(target,month).finally(()=>this.pending.delete(key));this.pending.set(key,pending);return pending;
+  }
+  private async readWhenReady(host:string,month:string):Promise<PublicResult> {
+    if(this.activeCalendars<MAX_ACTIVE_CALENDARS) this.activeCalendars++;
+    else {
+      const admitted=await new Promise<boolean>(resolve=>{
+        const admit=()=>{clearTimeout(timer);resolve(true);};
+        const timer=setTimeout(()=>{
+          this.waitingCalendars=this.waitingCalendars.filter(waiter=>waiter!==admit);
+          resolve(false);
+        },MAX_QUEUE_WAIT_MS);
+        this.waitingCalendars.push(admit);
+      });
+      if(!admitted) return queueBusy();
+    }
+    try {return await this.read(host,month);}
+    finally {
+      const next=this.waitingCalendars.shift();
+      if(next) next();
+      else this.activeCalendars--;
+    }
   }
   private async reserve(host:string):Promise<void> {
     const pending=this.budgetTail.then(async()=>{
       const now=Date.now(),old=await this.store.get<{at:number;count:number;hosts:Record<string,number>}>('publicBudget');
       const budget=old && now-old.at<60000?old:{at:now,count:0,hosts:{}};
-      if(budget.count>=120 || (budget.hosts[host] || 0)>=12) throw new SourceFailure('원본 요청 한도에 도달했습니다. 잠시 후 다시 조회하세요.','API_BUSY');
+      if(budget.count>=120 || (budget.hosts[host] || 0)>=12) throw new SourceFailure('원본 요청 한도에 도달했습니다. 잠시 후 다시 조회하세요.','API_BUSY',undefined,Math.max(250,budget.at+60000-now));
       budget.count++;budget.hosts[host]=(budget.hosts[host] || 0)+1;await this.store.put('publicBudget',budget);
     });this.budgetTail=pending.catch(()=>{});return pending;
   }
@@ -193,7 +221,7 @@ export class Sunsang24PublicService {
       }
       return parsePublicMonth(html,host,month,new Date().toISOString());
     } catch(error) {
-      return {...failure(error instanceof SourceFailure?error.status:error instanceof Error && /timeout|abort/i.test(error.name)?'TIMEOUT':error instanceof TypeError?'NETWORK_OR_CORS':'PARSER_UNSUPPORTED',`선상24 공개 예약표 조회 미완료: ${error instanceof Error?error.message:'원본 확인 실패'}`),httpStatus:error instanceof SourceFailure?error.httpStatus:undefined};
+      return {...failure(error instanceof SourceFailure?error.status:error instanceof Error && /timeout|abort/i.test(error.name)?'TIMEOUT':error instanceof TypeError?'NETWORK_OR_CORS':'PARSER_UNSUPPORTED',`선상24 공개 예약표 조회 미완료: ${error instanceof Error?error.message:'원본 확인 실패'}`),httpStatus:error instanceof SourceFailure?error.httpStatus:undefined,retryAfterMs:error instanceof SourceFailure?error.retryAfterMs:undefined};
     }
   }
 }

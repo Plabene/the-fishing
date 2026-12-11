@@ -1175,6 +1175,46 @@
       ],
       "evidenceUrl": "https://championfishing.sunsang24.com/ship/schedule_fleet/202707",
       "verifiedAt": "2026-12-10"
+    },
+    {
+      "host": "2s.sunsang24.com",
+      "ships": [
+        "1995"
+      ],
+      "evidenceUrl": "https://2s.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-11"
+    },
+    {
+      "host": "taeguk.sunsang24.com",
+      "ships": [
+        "1569"
+      ],
+      "evidenceUrl": "https://taeguk.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-11"
+    },
+    {
+      "host": "woosung.sunsang24.com",
+      "ships": [
+        "1396"
+      ],
+      "evidenceUrl": "https://woosung.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-11"
+    },
+    {
+      "host": "odyssey.sunsang24.com",
+      "ships": [
+        "1167"
+      ],
+      "evidenceUrl": "https://odyssey.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-11"
+    },
+    {
+      "host": "rainbow.sunsang24.com",
+      "ships": [
+        "2161"
+      ],
+      "evidenceUrl": "https://rainbow.sunsang24.com/ship/schedule_fleet/202707",
+      "verifiedAt": "2026-12-11"
     }
   ]
 }
